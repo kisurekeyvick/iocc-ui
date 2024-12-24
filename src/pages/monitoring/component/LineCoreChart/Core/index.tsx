@@ -8,7 +8,6 @@ import lineStore from '@/store/lineStore';
 import type { IVehicleStatus, IRouteEdgesJson, IYardDriverStatus } from '@/store/lineStore';
 import { lineActionEnum } from '@/service/enum/lineActionEnum';
 import { observer } from 'mobx-react-lite';
-import './index.scss';
 
 interface IProps {
   trainStatusList: IVehicleStatus[];
@@ -409,19 +408,18 @@ const Core: FC<IProps> = (props: IProps) => {
   };
 
   return (
-    <div className="line-d3-component">
-      <svg
-        className="metro-svg"
-        id="metro-svg"
-        width="100vh"
-        height="100vh"
-        xmlns="http://www.w3.org/2000/svg"
-        stroke="null"
-        style={{
-          margin: '0px',
-          padding: '0px',
-        }}></svg>
-    </div>
+    <svg
+      className="metro-svg"
+      id="metro-svg"
+      width="100vh"
+      height="100vh"
+      xmlns="http://www.w3.org/2000/svg"
+      stroke="null"
+      style={{
+        margin: '0px',
+        padding: '0px',
+      }} 
+    />
   );
 };
 
