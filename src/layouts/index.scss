@@ -54,11 +54,6 @@ html,body,div,span,p,img,ul,li {
 }
 
 :global {
-  #root {
-    height: 100vh;
-    background-color: rgb(4,16,37);
-  }
-
   .ant-modal-confirm-btns,
   .ant-modal-confirm-confirm {
     .ant-btn-default {

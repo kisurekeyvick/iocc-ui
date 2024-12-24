@@ -4,7 +4,7 @@ import { EventEmitEnum } from '@/pages/monitoring/component/LineCoreChart/Core/d
 import LineStation from '@/pages/monitoring/component/LineStation'
 import { observer } from 'mobx-react-lite';
 import lineStore from '@/store/lineStore';
-import './index.scss';
+import styles from './index.scss';
 
 export interface IProps {
   [key: string]: any;
@@ -107,17 +107,15 @@ const LineCoreChart: FC<IProps> = () => {
   };
 
   return (
-    <div className="line-chart-container">
-      <div className="line-d3-box">
-        <Core
-          trainStatusList={driverList}
-          stationRouteRelationList={stationRouteRelationList}
-          waitingDriver={waitingDriver}
-          yardDriver={yardDriver}
-          onSubscrible={handleLineSubscrible}
-          lineCode={lineCode}
-        />
-      </div>
+    <div className={styles.lineCoreContainer}>
+      <Core
+        trainStatusList={driverList}
+        stationRouteRelationList={stationRouteRelationList}
+        waitingDriver={waitingDriver}
+        yardDriver={yardDriver}
+        onSubscrible={handleLineSubscrible}
+        lineCode={lineCode}
+      />
 
       {stationListModalProps.show && (
         <LineStation {...stationListModalProps} onClose={closeStationListModal} />

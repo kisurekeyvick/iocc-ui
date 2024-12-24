@@ -413,8 +413,8 @@ const Core: FC<IProps> = (props: IProps) => {
       <svg
         className="metro-svg"
         id="metro-svg"
-        width="100%"
-        height="100%"
+        width="100vh"
+        height="100vh"
         xmlns="http://www.w3.org/2000/svg"
         stroke="null"
         style={{

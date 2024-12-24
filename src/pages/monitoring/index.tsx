@@ -304,7 +304,7 @@ const Monitoring: React.FC<Props> = (props) => {
     return (
         <div className={styles.Monitoring}
             style={{
-                width: '7680px', height: '360px'
+                width: '7680px', height: '500px'
             }}
         >
             {lineSelectProps.show && (
@@ -322,13 +322,11 @@ const Monitoring: React.FC<Props> = (props) => {
                 />
             ) }
 
-            <div className={styles.lineChartContentCenter}>
-                { lineStore.showLineChart.visible && (
-                    <LineCoreChart />
-                ) }
+            { lineStore.showLineChart.visible && (
+                <LineCoreChart />
+            ) }
 
-                { showATS && (<LineATS />) }
-            </div>
+            { showATS && (<LineATS />) }
         </div>
     )
 }
