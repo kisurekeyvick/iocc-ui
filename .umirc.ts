@@ -3,7 +3,7 @@ const CompressionPlugin = require('compression-webpack-plugin');
 
 export default defineConfig({
   routes: [
-    // { path: "/", component: "@/pages/login" },
+    { path: "/", component: "@/pages/login" },
     { path: "/quickLogin", component: "@/pages/login/QuickLogin" },
     { path: "/monitoring", component: "@/pages/monitoring" },
     { path: "/*", component: "@/pages/error" },

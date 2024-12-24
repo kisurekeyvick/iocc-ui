@@ -302,7 +302,11 @@ const Monitoring: React.FC<Props> = (props) => {
     }, [])
 
     return (
-        <div className={styles.Monitoring}>
+        <div className={styles.Monitoring}
+            style={{
+                width: '7680px', height: '360px'
+            }}
+        >
             {lineSelectProps.show && (
                 <LineSelect
                     {...lineSelectProps}
