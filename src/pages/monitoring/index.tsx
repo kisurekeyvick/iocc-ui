@@ -14,6 +14,8 @@ import appStore from '@/store/appStore';
 import lineStore from '@/store/lineStore';
 import LineSelect from '@/pages/monitoring/component/LineSelect';
 import LineSetting from '@/pages/monitoring/component/LineSetting';
+import FlexContentMenu from '@/components/flex-contextmenu';
+import { ctxActionEnum } from '@/components/flex-contextmenu/config';
 import type { ITrainColorList } from '@/pages/monitoring/component/LineSetting/config';
 import { getDefaultLineInfo, storeSelectedLine } from '@/pages/monitoring/component/LineSelect/lineConfig';
 import type { ILineInfo } from '@/pages/monitoring/component/LineSelect/lineConfig';
@@ -80,6 +82,14 @@ const Monitoring: React.FC<Props> = (props) => {
     }>({
         show: false
     });
+    /** 鼠标右键 */
+    const [contentMenuProps, setContentMenuProps] = useState<{
+        position: { x: number; y: number }
+        isOpen: boolean
+    }>({
+        position: { x: 0, y: 0 },
+        isOpen: false
+    });
 
     /**
      * @function
@@ -108,18 +118,6 @@ const Monitoring: React.FC<Props> = (props) => {
             payload: cloneDeep(trainColorList)
         });
     }
-
-    /**
-     * @function
-     * @desc 点击展示线路选择
-     */
-    const handleShowSelectLine = () => {
-        setLineSelectProps({
-            ...lineSelectProps,
-            show: true,
-            selectedLineInfo: { ...lineInfo },
-        });
-    };
 
     /**
      * @function
@@ -286,6 +284,52 @@ const Monitoring: React.FC<Props> = (props) => {
         });
     }
 
+    /**
+     * @function
+     * @desc 鼠标右击
+     * @param e 
+     */
+    const handleShowCtxMenu = (e: any) => {
+        e.preventDefault();
+        setContentMenuProps({
+            position: { x: e.clientX, y: e.clientY },
+            isOpen: true
+        });
+
+        console.log(
+            `
+                【设置信息】：{ x: ${e.clientX} y: ${e.clientY}}
+            `
+        )
+    }
+
+    /**
+     * @function
+     * @desc 编辑菜单
+     */
+    const handleCloseCtxMenu = () => {
+        contentMenuProps.isOpen && setContentMenuProps({
+            ...contentMenuProps,
+            isOpen: false
+        });
+    }
+
+    /**
+     * @function
+     * @desc 响应右击菜单中的按钮
+     * @param action 
+     */
+    const handleEchoCtxMenu = (action: ctxActionEnum) => {
+        if (action === ctxActionEnum.CHOOSELINE) {
+            /** 点击展示线路选择 */
+            setLineSelectProps({
+                ...lineSelectProps,
+                show: true,
+                selectedLineInfo: { ...lineInfo },
+            });
+        }
+    }
+
     useEffect(() => {
         /** 执行初始化页面的配置数据 */
         initPageInfo();
@@ -309,6 +353,8 @@ const Monitoring: React.FC<Props> = (props) => {
     return (
         <div className={styles.Monitoring}
             style={{ width: `${width}px`, height: `${height}px` }}
+            onContextMenu={(e) => handleShowCtxMenu(e)}
+            onClick={() => handleCloseCtxMenu()}
         >
             {lineSelectProps.show && (
                 <LineSelect
@@ -328,6 +374,13 @@ const Monitoring: React.FC<Props> = (props) => {
             { lineStore.showLineChart.visible && (
                 <LineCoreChart />
             ) }
+
+            <FlexContentMenu 
+                isOpen={contentMenuProps.isOpen}
+                position={contentMenuProps.position}
+                onClose={() => handleCloseCtxMenu()}
+                onEcho={(e: ctxActionEnum) => handleEchoCtxMenu(e)}
+            />
 
             { showATS && (<LineATS />) }
         </div>
