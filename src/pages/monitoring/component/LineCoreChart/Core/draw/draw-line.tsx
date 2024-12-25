@@ -3,9 +3,6 @@ import { Modal } from 'antd';
 import { Env as env } from '@/api/env';
 import { G, Path, SVG,Timeline} from '@svgdotjs/svg.js';
 import {
-  logoPath,
-  trainPathL,
-  trainPathR,
   getYCoordinate,
   trainPath,
   waitingDriverIconPath,
@@ -255,8 +252,8 @@ export class D3DrawLine {
     const defaultScaleInfo = {
       scale: 1, //默认缩放1
       /** 缩放比例为1下，SVG的尺寸指定 */
-      svgWidth: 1920,
-      svgHeight: 720,
+      svgWidth: appStore.chartSize.width,
+      svgHeight: appStore.chartSize.height,
       /** 如果没有超过该数值，则不做X轴偏移 */
       offsetXVal: 0,
     };
@@ -304,6 +301,7 @@ export class D3DrawLine {
    * @desc 加载svg文件作为背景
    */
      loadSvgBgGroup = async() => {
+      const { width, height } = appStore.chartSize;
       /** 路线组 */
       this.metroGroup.append('g').attr('id', 'svgBgGroup');
   
@@ -318,9 +316,8 @@ export class D3DrawLine {
       const svgText = await response.text();
 
       const loadedSvg = SVG().svg(svgText);
-      loadedSvg.size(1920,720);
+      loadedSvg.size(width, height);
       loadedSvg.addTo(svgBgGroup);
-      
     };
 
   /**

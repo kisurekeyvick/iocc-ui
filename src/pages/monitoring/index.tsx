@@ -1,6 +1,6 @@
 import LineCoreChart from '@/pages/monitoring/component/LineCoreChart';
 import LineATS from '@/pages/monitoring/component/LineATS';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useMemo } from 'react';
 import { Modal } from 'antd';
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { useNavigate, history, useLocation } from 'umi';
@@ -301,11 +301,14 @@ const Monitoring: React.FC<Props> = (props) => {
         };
     }, [])
 
+    const { width, height } = useMemo(() => {
+        const { width, height } = appStore.chartSize;
+        return { width, height }
+    }, [appStore.chartSize])
+
     return (
         <div className={styles.Monitoring}
-            style={{
-                width: '7680px', height: '500px'
-            }}
+            style={{ width: `${width}px`, height: `${height}px` }}
         >
             {lineSelectProps.show && (
                 <LineSelect

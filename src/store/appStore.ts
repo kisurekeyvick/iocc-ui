@@ -34,6 +34,11 @@ export interface IResizeChange {
 
 export type ICollaborativeChart = 'LINE' | 'STATION' | 'THREED'
 
+export interface IChartSize {
+    width: number; 
+    height: number
+}
+
 export const appStore = makeAutoObservable<{
     token: string
     setToken: (token: string, needDecrypt?: boolean) => void
@@ -53,6 +58,9 @@ export const appStore = makeAutoObservable<{
     /** 页面发生改变 */
     resizeChange: IResizeChange
     updateResizeChange: () => void,
+    /** 图表/页面尺寸大小 */
+    chartSize: IChartSize
+    updateChartSize: (chartSize: IChartSize) => void
 }>({
     token: Storage.get(storageEnum.TOKEN) || '',
     setToken(token: string, needDecrypt: boolean = false) {
@@ -110,7 +118,12 @@ export const appStore = makeAutoObservable<{
         this.resizeChange = {
             time: Date.now()
         };
-    }
+    },
+    /** 页面尺寸 */
+    chartSize: { width: 7680, height: 500 },
+    updateChartSize(chartSize) {
+        this.chartSize = chartSize;
+    },
 });
 
 export default appStore;

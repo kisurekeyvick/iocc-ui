@@ -8,6 +8,7 @@ import lineStore from '@/store/lineStore';
 import type { IVehicleStatus, IRouteEdgesJson, IYardDriverStatus } from '@/store/lineStore';
 import { lineActionEnum } from '@/service/enum/lineActionEnum';
 import { observer } from 'mobx-react-lite';
+import appStore from '@/store/appStore';
 
 interface IProps {
   trainStatusList: IVehicleStatus[];
@@ -407,12 +408,17 @@ const Core: FC<IProps> = (props: IProps) => {
     );
   };
 
+  const { width, height } = useMemo(() => {
+    const { width, height } = appStore.chartSize;
+    return { width, height }
+}, [appStore.chartSize])
+
   return (
     <svg
       className="metro-svg"
       id="metro-svg"
-      width="100vh"
-      height="100vh"
+      width={`${width}px`}
+      height={`${height}px`}
       xmlns="http://www.w3.org/2000/svg"
       stroke="null"
       style={{
