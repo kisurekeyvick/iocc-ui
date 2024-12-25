@@ -37,12 +37,10 @@ const FlexContentMenu: React.FC<Props> = (props) => {
                 'display': 'block',
                 'left': `${xPosition}px`,
                 'top': `${position.y}px`,
-                'width': `${width}px`
             }
         } else {
             return {
                 'display': 'none',
-                'width': `${width}px`
             }
         }
     }, [isOpen, position])
