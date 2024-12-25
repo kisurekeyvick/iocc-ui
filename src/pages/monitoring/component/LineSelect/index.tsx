@@ -67,12 +67,13 @@ const LineSelect: FC<IProps> = (props) => {
                 <div className={styles.top}>
                     <span className={styles.title}>{ title }</span>
                     <div className={styles.btnBox}>
-                        <div className={styles.btnCcancel} onClick={() => handleCancel()}>
+                        <Button onClick={() => handleComplete()} type="primary" shape="round" >完成选择</Button>
+                        {/* <div className={styles.btnCcancel} onClick={() => handleCancel()}>
                             <IconFont type="icon-close"/>
-                        </div>
-                        <div className={styles.btnComplete} onClick={() => handleComplete()}>
+                        </div> */}
+                        {/* <div className={styles.btnComplete} onClick={() => handleComplete()}>
                             <IconFont type="icon-select-complete"/>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             )}

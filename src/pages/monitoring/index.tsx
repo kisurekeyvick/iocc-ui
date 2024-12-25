@@ -367,9 +367,9 @@ const Monitoring: React.FC<Props> = (props) => {
                 />
             ) }
 
-            {/* { lineStore.showLineChart.visible && (
+            { lineStore.showLineChart.visible && (
                 <LineCoreChart />
-            ) } */}
+            ) }
 
             <FlexContentMenu 
                 isOpen={contentMenuProps.isOpen}
