@@ -26,7 +26,25 @@ export default defineConfig({
         },
       ]);
     } 
-  },  
+  },
+  extraPostCSSPlugins: [
+    require('postcss-px-to-viewport')({
+      unitToConvert: 'px',
+      viewportWidth: 7680, //视口的宽度，对应的时设计稿的宽度/2，一般为750，对应iPhone6的宽度
+      unitPrecision: 5,   //指定‘px’转换为视口单位值的小数位数（很多时候无法整除）小数位为5位
+      propList: ['*'],
+      viewportUnit: 'vw',
+      fontViewportUnit: 'vw',
+      selectorBlackList: [],  // 需要忽略的CSS选择器，不会转为视口单位，使用原有的px等单位
+      minPixelValue: 1,
+      mediaQuery: false, //允许在媒体查询中转换为‘px’,使用媒体查询，再对一些东西进行配置
+      replace: true,
+      exclude: [],  // [/TabBar/]  //不需要转化的组件文件名正则，必须是正则表达式
+      landscape: false,
+      landscapeUnit: 'vw',
+      landscapeWidth: 568,
+    }),
+  ],
   define: {
     'process.env': {
       NODE_ENV: 'development',

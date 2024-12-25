@@ -38,7 +38,8 @@
     "react-tsparticles": "^2.11.0",
     "svg-path-properties": "^1.2.0",
     "tsparticles": "^2.11.0",
-    "umi": "^4.0.71"
+    "umi": "^4.0.71",
+    "postcss-px-to-viewport":"1.1.1"
   },
   "devDependencies": {
     "@types/d3": "^7.4.0",

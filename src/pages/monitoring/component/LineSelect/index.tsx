@@ -1,8 +1,9 @@
 import React, { FC, useEffect, useState, useMemo, useRef } from 'react'
-import { Button, Modal, Table, message } from 'antd';
-import { EnvironmentOutlined } from '@ant-design/icons'
+import { Button, Modal, Table, message, Drawer } from 'antd';
+import { CheckCircleOutlined, CloseOutlined, CheckOutlined } from '@ant-design/icons'
 import { ILineInfo, getPermissionLineList } from '@/pages/monitoring/component/LineSelect/lineConfig';
-import './index.scss'
+import styles from './index.scss';
+import classNames from 'classnames';
 
 
 export interface IProps {
@@ -53,44 +54,61 @@ const LineSelect: FC<IProps> = (props) => {
 
     useEffect(() => {
         const { selectedLineInfo } = props;
-        const { lineCode } = selectedLineInfo!;
-        setSelectLineCode(lineCode);
+        if (selectedLineInfo) {
+            const { lineCode } = selectedLineInfo!;
+            setSelectLineCode(lineCode);
+        }
     }, [props.selectedLineInfo])
 
     return (
-        <Modal 
-            title={title}
+        <Drawer 
+            title={(
+                <div className={styles.top}>
+                    <span className={styles.title}>{ title }</span>
+                    <span className={styles.btn}>
+                        <Button shape="circle" icon={<CloseOutlined />} onClick={handleComplete} />
+                        <Button type="primary" shape="circle" icon={<CheckOutlined />} onClick={handleComplete} />
+                    </span>
+                </div>
+            )}
+            closeIcon={null}
             open={true}
-            onCancel={handleCancel}
-            footer={[
-                <Button onClick={handleCancel}>
-                    取消
-                </Button>,
-                <Button type="primary" onClick={handleComplete}>
-                    确定
-                </Button>
-            ]}
-            className='line-select-modal'
+            onClose={handleCancel}
+            placement={'left'}
+            width={'45%'}
+            footer={null}
+            // footer={(
+            //     <div className={styles.footer}>
+            //         <Button onClick={handleCancel}>
+            //             取消
+            //         </Button>
+            //         <Button type="primary" onClick={handleComplete}>
+            //             确定
+            //         </Button>
+            //     </div>
+            // )}
+            className={styles.lineSelectModal}
         >
-            <div className='lineCode-list'>
+            <div className={styles.lineCodeList}>
                 {
                     lineList.map(item => (
                         <div 
                             key={item.value} 
-                            className={`lineCode-list__item ${item.value === selectLineCode}`}
+                            className={classNames(styles.lineCodeListItem, {
+                                [styles.lineCodeListItemSelect]: item.value === selectLineCode
+                            })}
                             onClick={() => handleSelectLine(item)}
                         >
                             <img src={item.imgSrc} alt='line-pic' />
-                            <div className='lineCode-list__item-lineName'>{ Number(item.value) }号线</div>
-
-                            <div className='lineCode-list__item-control'>
-                                { item.value === selectLineCode && <EnvironmentOutlined /> }
+                            {/* <div className={styles.lineName}>{ Number(item.value) }号线</div> */}
+                            <div className={styles.lineControl}>
+                                { item.value === selectLineCode && <CheckCircleOutlined /> }
                             </div>
                         </div>
                     ))
                 }
             </div>
-        </Modal>
+        </Drawer>
     )
 }
 

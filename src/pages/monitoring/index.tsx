@@ -70,7 +70,7 @@ const Monitoring: React.FC<Props> = (props) => {
         title: string;
         [key: string]: any;
     }>({
-        show: false,
+        show: true,
         selectedLineInfo: null,
         title: '线路选择',
     });
