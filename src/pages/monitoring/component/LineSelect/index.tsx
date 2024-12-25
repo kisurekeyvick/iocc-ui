@@ -75,7 +75,7 @@ const LineSelect: FC<IProps> = (props) => {
             open={true}
             onClose={handleCancel}
             placement={'left'}
-            width={'45%'}
+            width={'30%'}
             footer={null}
             // footer={(
             //     <div className={styles.footer}>
