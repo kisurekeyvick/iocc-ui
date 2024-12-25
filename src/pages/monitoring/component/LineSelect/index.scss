@@ -10,28 +10,43 @@ $fontSize: 90px;
         font-size: $fontSize;
     }
 
-    .btn {
-        text-align: right;
-
-        button {
-            margin: 0 1rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            height: 115px;
-            width: 115px;
-        }
-
-        :global {
-            span.anticon {
-                font-size: 70px;
-            }
-        }
+    .btnBox {
+        cursor: pointer;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
     }
 }
 
+.btnCcancel {
+    .anticon {
+        font-size: 32px;
+    }
+}
+
+.btnComplete {
+    margin-left: 24px;
+
+    .anticon {
+        font-size: 200px;
+    }
+}
 
 .lineSelectModal {
+    :global {
+        .ant-drawer-header {
+            padding: 32px 48px;
+        }
+
+        .ant-drawer-body {
+            padding: 48px;
+        }
+
+        .ant-drawer-close {
+            display: none;
+        }
+    }
+
     .lineCodeList {
         display: inline-block;
         width: 100%;

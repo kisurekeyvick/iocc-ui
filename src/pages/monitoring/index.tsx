@@ -289,18 +289,12 @@ const Monitoring: React.FC<Props> = (props) => {
      * @desc 鼠标右击
      * @param e 
      */
-    const handleShowCtxMenu = (e: any) => {
+    const listenCtxMenuEvent = (e: any) => {
         e.preventDefault();
         setContentMenuProps({
             position: { x: e.clientX, y: e.clientY },
             isOpen: true
         });
-
-        console.log(
-            `
-                【设置信息】：{ x: ${e.clientX} y: ${e.clientY}}
-            `
-        )
     }
 
     /**
@@ -335,6 +329,8 @@ const Monitoring: React.FC<Props> = (props) => {
         initPageInfo();
 
         window.addEventListener('resize', listenResize);
+        window.addEventListener('contextmenu', listenCtxMenuEvent);
+
         return () => {
             clearInterval(intervalRef.current!.loadAtsStatus!);
             clearInterval(intervalRef.current!.loadyardDriverStatus!);
@@ -342,6 +338,7 @@ const Monitoring: React.FC<Props> = (props) => {
             clearInterval(intervalRef.current!.loadVehicleStatus!);
             clearInterval(intervalRef.current!.loadStationStatus!);
             window.removeEventListener('resize', listenResize);
+            window.removeEventListener('contextmenu', listenCtxMenuEvent)
         };
     }, [])
 
@@ -353,7 +350,6 @@ const Monitoring: React.FC<Props> = (props) => {
     return (
         <div className={styles.Monitoring}
             style={{ width: `${width}px`, height: `${height}px` }}
-            onContextMenu={(e) => handleShowCtxMenu(e)}
             onClick={() => handleCloseCtxMenu()}
         >
             {lineSelectProps.show && (
@@ -371,9 +367,9 @@ const Monitoring: React.FC<Props> = (props) => {
                 />
             ) }
 
-            { lineStore.showLineChart.visible && (
+            {/* { lineStore.showLineChart.visible && (
                 <LineCoreChart />
-            ) }
+            ) } */}
 
             <FlexContentMenu 
                 isOpen={contentMenuProps.isOpen}

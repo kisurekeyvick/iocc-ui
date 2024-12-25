@@ -4,7 +4,6 @@
 .contextMenu {
     position: fixed;
     z-index: 100;
-    box-shadow: 0 16px 32px -32px #00000029, 0 36px 72px #0000001f, 0 60px 144px 64px #00000017;
     width: 600px;
 
     .contextMenuList {
@@ -15,7 +14,9 @@
         .menuItem {
             cursor: pointer;
             padding: 24px 48px;
-            font-size: 70px;
+            font-size: 80px;
+            display: flex;
+            align-items: center;
 
             &:hover {
                 background-color: rgba(61,61,61,0.6);
@@ -24,6 +25,7 @@
             .menuItemName {
                 display: block;
                 text-align: center;
+                margin-left: 32px;
             }
         }
     }

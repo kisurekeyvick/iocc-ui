@@ -2,6 +2,7 @@ import React, { FC, useEffect, useState, useMemo, useRef } from 'react'
 import { Button, Modal, Table, message, Drawer } from 'antd';
 import { CheckCircleOutlined, CloseOutlined, CheckOutlined } from '@ant-design/icons'
 import { ILineInfo, getPermissionLineList } from '@/pages/monitoring/component/LineSelect/lineConfig';
+import IconFont from '@/components/icon-font';
 import styles from './index.scss';
 import classNames from 'classnames';
 
@@ -65,10 +66,14 @@ const LineSelect: FC<IProps> = (props) => {
             title={(
                 <div className={styles.top}>
                     <span className={styles.title}>{ title }</span>
-                    <span className={styles.btn}>
-                        <Button shape="circle" icon={<CloseOutlined />} onClick={handleComplete} />
-                        <Button type="primary" shape="circle" icon={<CheckOutlined />} onClick={handleComplete} />
-                    </span>
+                    <div className={styles.btnBox}>
+                        <div className={styles.btnCcancel} onClick={() => handleCancel()}>
+                            <IconFont type="icon-close"/>
+                        </div>
+                        <div className={styles.btnComplete} onClick={() => handleComplete()}>
+                            <IconFont type="icon-select-complete"/>
+                        </div>
+                    </div>
                 </div>
             )}
             closeIcon={null}
@@ -102,7 +107,8 @@ const LineSelect: FC<IProps> = (props) => {
                             <img src={item.imgSrc} alt='line-pic' />
                             {/* <div className={styles.lineName}>{ Number(item.value) }号线</div> */}
                             <div className={styles.lineControl}>
-                                { item.value === selectLineCode && <CheckCircleOutlined /> }
+                                {/* { item.value === selectLineCode && <CheckCircleOutlined /> } */}
+                                { item.value === selectLineCode && <IconFont type="icon-line-location"/> }
                             </div>
                         </div>
                     ))

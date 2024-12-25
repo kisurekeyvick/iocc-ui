@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { appStore } from '@/store/appStore';
 import { RetweetOutlined, SettingOutlined, RedoOutlined } from '@ant-design/icons';
 import { storageEnum } from '@/service/enum/storageEnum';
+import IconFont from '@/components/icon-font';
 import { Storage } from '@/utils/storage';
 import { ctxActionEnum } from './config';
 import styles from './index.scss';
@@ -52,6 +53,7 @@ const FlexContentMenu: React.FC<Props> = (props) => {
         >
             <div className={styles.contextMenuList}>
                 <div className={styles.menuItem} onClick={() => handleClick(ctxActionEnum.CHOOSELINE)}>
+                    <IconFont type="icon-line-location"/>
                     <span className={styles.menuItemName}>路线选择</span>
                 </div>
             </div>
