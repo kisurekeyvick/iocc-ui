@@ -144,6 +144,10 @@ export interface IWarningPublish {
 }
 
 export const lineStore = makeAutoObservable<{
+    /** svg切换路线code */
+    svgLaunchLineCode: string
+    setSvgLaunchLineCode: (lineCode: string) => void
+    /** 当前选中的路线 */
     lineCode: string
     updateAppLineCode: (lineCode: string) => void
     /** ATS通讯状态 */
@@ -205,6 +209,11 @@ export const lineStore = makeAutoObservable<{
     warningPublish: IWarningPublish
     setWarningPublish: (warningPublish: IWarningPublish) => void
 }>({
+    /** svg切换路线code */
+    svgLaunchLineCode: '',
+    setSvgLaunchLineCode(lineCode: string) {
+        this.svgLaunchLineCode = lineCode;
+    },
     /** 路线 */
     lineCode: Storage.get(storageEnum.CURRENTLINECODE) || Env.defaultLineCode,
     /** 更新lineCode至全局配置 */

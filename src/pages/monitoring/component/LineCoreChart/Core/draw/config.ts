@@ -1,9 +1,3 @@
-import Line1Pic from '@/assets/img/collaborative/SHM_Line_1_icon.svg';
-import Line5Pic from '@/assets/img/collaborative/SHM_Line_5_icon.svg';
-import Line9Pic from '@/assets/img/collaborative/SHM_Line_9_icon.svg';
-import Line10Pic from '@/assets/img/collaborative/SHM_Line_10_icon.svg';
-import aaa from '../../../../../../assets'
-
 import { G, Path, SVG,Timeline} from '@svgdotjs/svg.js';
 import { getCoreChartLineList } from '@/pages/monitoring/component/LineSelect/lineConfig';
 
@@ -155,10 +149,11 @@ export const buildLineSelectIcon = ({
  * @param param0 
  */
 export const buildLineModalGroup = ({
-  group, rootCoordinate
+  group, rootCoordinate, onClick
 }: {
   group: d3.Selection<SVGGElement, unknown, HTMLElement, any>,
   rootCoordinate: { x: number; y: number }
+  onClick: any
 }) => {
   /** 绘制整体的菜单底色 */
   group.append('rect')
@@ -187,6 +182,7 @@ export const buildLineModalGroup = ({
       .attr('x', rootCoordinate.x + 5)
       .attr('y', y - 4)
       .attr('rx', 4)
+      .attr('lineCode', value)
       .style('cursor', 'pointer')
       .on('mouseenter', (curNode) => {
         const nodeTarget = curNode.target;
@@ -195,6 +191,11 @@ export const buildLineModalGroup = ({
       .on('mouseleave', (curNode) => {
         const nodeTarget = curNode.target;
         nodeTarget.setAttribute('fill', 'transparent');
+      })
+      .on('click', (curNode) => {
+        const nodeTarget = curNode.target;
+        const curLineCode = nodeTarget.getAttribute('lineCode');
+        onClick(curLineCode);
       });
 
     fetch(imgSrc).then(async (response) => {

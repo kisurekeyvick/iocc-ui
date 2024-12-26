@@ -71,6 +71,8 @@ export enum EventEmitEnum {
   MOUSEMOVELINESTATION = 'MOUSEMOVELINESTATION',
   /** 鼠标滑过车库 */
   MOUSEMOVEYARDSTATION = 'MOUSEMOVEYARDSTATION',
+  /** 路线切换 */
+  LINECODECHANGE = 'LINECODECHANGE'
 }
 
 export class D3DrawLine {
@@ -714,42 +716,11 @@ export class D3DrawLine {
   /**
    * @function
    * @desc 绘制文字
-   */
-  // drawTextGroup = () => {
-  //   const textGroup = this.metroGroup
-  //     .append("g")
-  //     .attr("id", "textGroup")
-
-  //   this.textList.forEach((textItem) => {
-  //     const { transform, fontFamily, fontSize, text } = textItem;
-  //     textGroup.append('text')
-  //       .attr("transform", transform)
-  //       .attr("font-size", fontSize)
-  //       .attr("font-family", fontFamily)
-  //       .attr('fill', '#fff')
-  //       .text(text);
-  //   });
-
-  //   this.tspanList.forEach((textItem) => {
-  //     const { x, y, fontFamily, fontSize, text } = textItem;
-  //     textGroup.append('tspan')
-  //       .attr("x", x)
-  //       .attr("y", y)
-  //       .attr("font-size", fontSize)
-  //       .attr("font-family", fontFamily)
-  //       .text(text);
-  //   });
-  // }
-
-  /**
-   * @function
-   * @desc 绘制文字
    * @param strokeColor
    * @param fillColor
    */
   drawTextGroup = () => {
     this.metroGroup.append('g').attr('id', 'textGroup');
-
     /** 文字组 */
     const textGroup = SVG('#textGroup');
 
@@ -769,99 +740,8 @@ export class D3DrawLine {
       .cy(textItem.cy);
 
       textGroup.add(textInstance);
-
     });
- 
   };
-  /**
-   * @function
-   * @desc 绘制遮罩
-   * @param strokeColor
-   * @param fillColor
-   */
-  // drawMaskGroup = () => {
-  //   this.metroGroup.append('g').attr('id', 'maskGroup');
-
-  //   /** 遮罩组 */
-  //   const maskGroup = SVG('#maskGroup');
-
-  //   this.maskList.forEach((maskItem) => {
-  //     // 获取矩形和文本的尺寸
-  //     const rect = SVG()
-  //       .rect(maskItem.width, maskItem.height)
-  //       .fill({ color: maskItem.fillColor, opacity: maskItem.fillOpacity })
-  //       .x(maskItem.x)
-  //       .y(maskItem.y)
-  //       .radius(maskItem.radius)
-  //       .stroke({ width:maskItem.strokeWidth, color: maskItem.strokeColor, opacity: maskItem.strokeOpacity });
-  //     const rectBox = rect.bbox();
-  //     const textCX = rectBox.x + rectBox.width / 2;
-  //     const textCY = rectBox.y + rectBox.height / 2;
-
-  //     const text = SVG()
-  //       .text(maskItem.text)
-  //       .font({
-  //         size: maskItem.fontSize,
-  //         fill: maskItem.textColor,
-  //         opactiy: maskItem.textOpacity,
-  //       })
-  //       .cx(textCX)
-  //       .cy(textCY);
-
-  //     maskGroup.add(rect).add(text);
-  //   });
-  // };
-
-
-    /**
-   * @function
-   * @desc 绘制特殊区域标志
-   * @param strokeColor
-   * @param fillColor
-   */
-    // drawSpecialZoneGroup = () => {
-    //   this.metroGroup.append('g').attr('id', 'specialZoneGroup');
-  
-    //   /** 特殊区域标志组 */
-    //   const specialZoneGroup = SVG('#specialZoneGroup');
-    //   console.warn(this.spZoneList)
-  
-    //   this.spZoneList.forEach((spZoneItem) => {
-
-    //     if(spZoneItem.type === 0){
-
-    //       const gradient = SVG().gradient('linear', function(add) {
-    //           add.stop(0, '#fce118', 1); 
-    //           add.stop(100, '#fce118', 0); 
-    //       }).from(0, 0).to(1, 0); 
-    //       const rect = SVG().rect(30, 180).fill(gradient).center(spZoneItem.cx,spZoneItem.cy).scale((spZoneItem.mirror?-1:1)*spZoneItem.scale||1,spZoneItem.scale||1);
-
-    //       const sp_path = SVG().path('M 35 -100 L 25 -90 L 0 -90 L 0 90 L 25 90 L 35 100')
-    //       .stroke({ color: '#ff9900', width: 5, linecap: 'butt', linejoin: 'miter' })
-    //       .fill('none').center(spZoneItem.cx,spZoneItem.cy).scale((spZoneItem.mirror?-1:1)*spZoneItem.scale||1,spZoneItem.scale||1);
-
-    //       specialZoneGroup.defs().add(gradient);
-    //       specialZoneGroup.add(rect).add(sp_path);
-    //     }else if(spZoneItem.type === 1){
-
-    //       const arrowGroup = SVG().group();
-
-    //       /** 上下行标志 */
-    //       const arrowPath = 'M 0 0 L 40 0 L 28 11 L 30 4 L 0 4 Z';
-    //       const arrow = SVG().path(arrowPath)
-    //         .fill('red')
-    //         .scale(spZoneItem.mirror?-1:1);
-          
-    //       const arrowText = SVG().text(spZoneItem.text||"").fill('red').font({"font-size":"14px",'text-anchor': 'middle',"font-weight":"800"}).translate(16,25)
-
-    //       arrowGroup.add(arrow).add(arrowText);
-    //       arrowGroup.center(spZoneItem.cx,spZoneItem.cy).scale(spZoneItem.scale||1);
-
-    //       specialZoneGroup.add(arrowGroup); 
-    //     }
-    //   });
-    // };
-  
   
   /**
    * @function
@@ -1848,228 +1728,6 @@ export class D3DrawLine {
 
   /**
    * @function
-   * @desc 绘制弹窗信息
-   * @param personInfo  人员的信息
-   */
-  // drawPersonInfoGroup = (personInfo: any, additionInfo: any) => {
-  //   /** 列车的坐标 */
-  //   const {
-  //     trainCoordinates: { trainX, trainY },
-  //   } = additionInfo;
-  //   const {
-  //     backgroundCoordinates,
-  //     userPhotoCoordinates,
-  //     userNameCoordinates,
-  //     leftCoordinates,
-  //     rightCoordinates,
-  //   } = this.buildPersonInfoCoordinates(Number(trainX), Number(trainY));
-  //   /** 弹窗组的Id */
-  //   const {
-  //     userCode,
-  //     userName,
-  //     trainNum,
-  //     status,
-  //     dept,
-  //     trainCode,
-  //     carriageCode,
-  //     workingTimeByDay,
-  //     workingTimeByWeek,
-  //     serviceLength,
-  //     mileageByDay,
-  //     mileageByMonth,
-  //     mileageInAll,
-  //     skillLevel = 5, //技能等级 0=上岗证,1=初级,2=中级,3=高级,4=技师   5默认值
-  //     phoneNumber = '', //联系方式
-  //     managementLevel = 3, //分层管理 0=绿牌司机,1=黄牌司机,2=红牌司机   3默认值
-  //     starRating = 4, //星级评定 -1=不合格,0=不参评,1=1星,2=2星,3=3星   4默认值
-  //     accumulatedSafetyMiles = 0, //累计安全里程
-  //   } = personInfo;
-  //   /** 清空一遍内容 */
-  //   d3.select(`#${personGroupId}`).remove();
-  //   /** 生成组 */
-  //   this.personInfoGroup = this.metroGroup
-  //     .append('g')
-  //     .attr('id', personGroupId)
-  //     .attr('visibility', 'show');
-
-  //   /** 设置背景图 */
-  //   this.personInfoGroup
-  //     .append('svg:image')
-  //     .attr('x', backgroundCoordinates.x)
-  //     .attr('y', backgroundCoordinates.y)
-  //     .attr('xlink:href', SvgPersonInfoBg)
-  //     /** 设置svg image 铺满长宽 */
-  //     .attr('preserveAspectRatio', 'none')
-  //     .attr('width', backgroundCoordinates.width)
-  //     .attr('height', backgroundCoordinates.height + 15)
-  //     .attr('style', 'background-size: cover');
-
-  //   /** 设置用户头像 */
-  //   this.personInfoGroup
-  //     .append('svg:image')
-  //     .attr('x', userPhotoCoordinates.x)
-  //     .attr('y', userPhotoCoordinates.y)
-  //     /** 设置svg image 铺满长宽 */
-  //     .attr('preserveAspectRatio', 'none')
-  //     .attr('xlink:href', SvgPersonInfoTrain)
-  //     .attr('width', userPhotoCoordinates.width)
-  //     .attr('height', userPhotoCoordinates.height);
-
-  //   /** 设置姓名 */
-  //   this.personInfoGroup
-  //     .append('text')
-  //     .text(userName)
-  //     .attr('font-size', '22px')
-  //     .attr('font-weight', '600')
-  //     .attr('text-anchor', 'end')
-  //     .attr('x', userNameCoordinates.x)
-  //     .attr('y', userNameCoordinates.y)
-  //     .style('fill', '#fdfa3d');
-
-  //   /** 设置工号 */
-  //   this.personInfoGroup
-  //     .append('text')
-  //     .text(userCode)
-  //     .attr('font-size', '20px')
-  //     // .attr('font-weight', '600')
-  //     .attr('x', leftCoordinates.valueCd.x)
-  //     .attr('y', userNameCoordinates.y + 2)
-  //     .style('fill', '#FFFFFF');
-
-  //   /** 司机状态*/
-  //   const user_status_display = [
-  //     { name: ' ', fill: '#FFFFFF' },
-  //     { name: '正在值乘', fill: '#86f05a' },
-  //     { name: '车内待命', fill: '#66CCCC' },
-  //     { name: '车站待命', fill: '#FF9900' },
-  //     { name: '其他', fill: '#99CC99' },
-  //   ];
-
-  //   /** 技能等级： */
-  //   const skill_level_display = [
-  //     { name: '上岗证', fill: '#FFFFFF' },
-  //     { name: '初级', fill: '#FFFFFF' },
-  //     { name: '中级', fill: '#FFFFFF' },
-  //     { name: '高级', fill: '#FFFFFF' },
-  //     { name: '技师', fill: '#FFFFFF' },
-  //     { name: ' ', fill: '#FFFFFF' },
-  //   ];
-
-  //   /** 星级评定 */
-  //   const star_rating_display = [
-  //     { name: '不合格', fill: '#FFFFFF' },
-  //     { name: '不参评', fill: '#FFFFFF' },
-  //     { name: '1星', fill: '#FFFFFF' },
-  //     { name: '2星', fill: '#FFFFFF' },
-  //     { name: '3星', fill: '#FFFFFF' },
-  //     { name: ' ', fill: '#FFFFFF' },
-  //   ];
-
-  //   /** 分层管理 */
-  //   const management_level_display = [
-  //     { name: '绿牌司机', fill: '#86f05a' },
-  //     { name: '黄牌司机', fill: '#FF9900' },
-  //     { name: '红牌司机', fill: '#FF0033' },
-  //     { name: ' ', fill: '#FFFFFF' },
-  //   ];
-
-  //   /** 设置label / 设置值 */
-  //   const textValueLine: any = {
-  //     left: [
-  //       {
-  //         id: 'personInfo-trainNo',
-  //         value: user_status_display[status]?.name,
-  //         name: '状态：',
-  //         fill: user_status_display[status]?.fill,
-  //       },
-  //       {
-  //         id: 'personInfo-trainCode',
-  //         value: trainCode,
-  //         name: '车号：',
-  //         fill: '#86f05a',
-  //       },
-  //       {
-  //         id: 'personInfo-trainNum',
-  //         value: trainNum,
-  //         name: '车次号：',
-  //         fill: '#86f05a',
-  //       },
-  //       {
-  //         id: 'personInfo-starRating',
-  //         value: star_rating_display[starRating + 1]?.name,
-  //         name: '星级评定：',
-  //       },
-  //       {
-  //         id: 'personInfo-skillLevel',
-  //         value: skill_level_display[skillLevel]?.name,
-  //         name: '技能等级：',
-  //       },
-  //       {
-  //         id: 'personInfo-phoneNumber',
-  //         value: phoneNumber,
-  //         name: '联系方式：',
-  //       },
-  //     ],
-  //     right: [
-  //       { id: 'personInfo-dept', value: dept, name: '班组：' },
-  //       {
-  //         id: 'personInfo-serviceLength',
-  //         value: serviceLength,
-  //         name: '岗位工龄：',
-  //       },
-  //       {
-  //         id: 'personInfo-mileageByMonth',
-  //         value: (mileageByMonth / 1000).toFixed(0) + ' km',
-  //         name: '本月里程：',
-  //       },
-  //       {
-  //         id: 'personInfo-accumulatedSafetyMiles',
-  //         value: (accumulatedSafetyMiles / 1000).toFixed(0) + ' km',
-  //         name: '累计安全里程：',
-  //       },
-  //       {
-  //         id: 'personInfo-managementLevel',
-  //         value: management_level_display[managementLevel]?.name,
-  //         name: '司机分层管理：',
-  //         fill: management_level_display[managementLevel]?.fill,
-  //       },
-  //     ],
-  //   };
-
-  //   Object.keys(textValueLine).forEach((key) => {
-  //     /** 获取匹配的坐标 */
-  //     const innerCoordinates = key === 'left' ? leftCoordinates : rightCoordinates;
-  //     const itemGroup = this.personInfoGroup
-  //       ?.append('g')
-  //       .attr('id', key)
-  //       .attr('class', `personInfo-${key}-list`);
-
-  //     textValueLine[key].forEach((item: any, index: number) => {
-  //       const { name, value, fill } = item;
-
-  //       /** label */
-  //       itemGroup
-  //         ?.append('text')
-  //         .text(name)
-  //         .attr('font-size', '15px')
-  //         .attr('text-anchor', 'end')
-  //         .style('fill', '#FFFFFF')
-  //         .attr('x', innerCoordinates.labelCd.x)
-  //         .attr('y', innerCoordinates.labelCd.y + index * innerCoordinates.distanceY);
-  //       /** value */
-  //       itemGroup
-  //         ?.append('text')
-  //         .text(value)
-  //         .attr('font-size', '15px')
-  //         .style('fill', fill || '#FFFFFF')
-  //         .attr('x', innerCoordinates.valueCd.x)
-  //         .attr('y', innerCoordinates.valueCd.y + index * innerCoordinates.distanceY);
-  //     });
-  //   });
-  // };
-
-  /**
-   * @function
    * @desc 车库鼠标移入事件
    */
   listenYardMouseDown = () => {
@@ -2266,14 +1924,16 @@ export class D3DrawLine {
    * @function
    * @desc 绘制路线弹窗
    */
-  drawLineModalGroup = () => {
+  drawLineModalGroup = ({
+    coordinate
+  }: { coordinate: { x: number; y: number } }) => {
     const oldNode = d3.select(`#${lineModalGroupIdList.root}`);
     oldNode && oldNode.remove();
 
     /** 根节点 */
     const lineModalRootGroup = this.metroGroup.append('g').attr('id', lineModalGroupIdList.root)
     /** 更节点坐标 */
-    const rootCoordinate = { x: 0, y: 0 };
+    const rootCoordinate = {...coordinate };
 
     /** 路线选中组 */
     const lineSelectedIconGroup = lineModalRootGroup.append('g').attr('id', lineModalGroupIdList.icon)
@@ -2294,7 +1954,14 @@ export class D3DrawLine {
     
     buildLineModalGroup({
       group: lineSelectModalGroup,
-      rootCoordinate
+      rootCoordinate,
+      onClick: (lineCode: string) => {
+        this.lineCode = lineCode;
+        this.eventEmit.publish(EventEmitEnum.LINECODECHANGE, {
+          action: EventEmitEnum.LINECODECHANGE,
+          payload: lineCode,
+        });
+      }
     });
   }
   

@@ -227,17 +227,6 @@ const Core: FC<IProps> = (props: IProps) => {
     }
   }
 
-  // useEffect(()=> {
-  //   if (storeSvgInstance.current) {
-  //     storeSvgInstance.current.updateOuterPayload({
-  //       stateName: 'earlyWarnList',
-  //       payload: props.earlyWarnList,
-  //     });
-  //   }
-  //   // 为配合新新版，移除待实现
-  //   svgGroup && svgGroup.drawStationsGroup();
-  // }, [props.earlyWarnList])
-
   useEffect(() => {
     /** 关系表 */
     const { trainStatusList, stationRouteRelationList = [] } = props;
@@ -336,6 +325,30 @@ const Core: FC<IProps> = (props: IProps) => {
 
   /**
    * @function
+   * @desc 监听路线选择
+   * @param source 
+   */
+  const listenLineSelect = (source: {
+    action: EventEmitEnum;
+    payload: any;
+    [key: string]: any;
+  }) => {
+    const svgLaunchLineCode = source.payload as string;
+    lineStore.setSvgLaunchLineCode(svgLaunchLineCode);
+
+    setTimeout(() => {
+      renderMetroLineModal();
+    }, 1000);
+  };
+
+  const renderMetroLineModal = () => {
+    svgGroupRef.current && svgGroupRef.current!.drawLineModalGroup({
+      coordinate: { x: 0, y: 20 }
+    });
+  }
+
+  /**
+   * @function
    * @desc 渲染地铁路线
    */
   const renderMetro = ({
@@ -382,17 +395,13 @@ const Core: FC<IProps> = (props: IProps) => {
       svgInstance.drawLinesGroup();
       svgInstance.drawCircleGroup();
     }
-
-    // svgInstance.drawMaskGroup();
-    // svgInstance.drawSpecialZoneGroup();
-    // svgInstance.drawTextGroup();
     
     /** 绘制站台 */
     svgInstance.drawStationsGroup();
     /** 绘制列车(移动) */
     svgInstance.drawTrainsGroup();
     /** 绘制路线弹窗 */
-    svgInstance.drawLineModalGroup();
+    renderMetroLineModal();
     // TODO: 点击站台，展示人员信息
     // svgInstance.drawPersonInfoGroup();
     /** 初始化缩放事件 */
@@ -407,6 +416,11 @@ const Core: FC<IProps> = (props: IProps) => {
     svgInstance.eventEmit.subscribe(
       EventEmitEnum.MOUSEMOVEYARDSTATION,
       listenMouseMoveStation,
+    );
+
+    svgInstance.eventEmit.subscribe(
+      EventEmitEnum.LINECODECHANGE,
+      listenLineSelect,
     );
   };
 

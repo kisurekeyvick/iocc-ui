@@ -13,6 +13,7 @@ import { observer } from 'mobx-react-lite';
 import appStore from '@/store/appStore';
 import lineStore from '@/store/lineStore';
 import LineSelect from '@/pages/monitoring/component/LineSelect';
+import { getCoreChartLineList } from '@/pages/monitoring/component/LineSelect/lineConfig';
 import LineSetting from '@/pages/monitoring/component/LineSetting';
 import FlexContentMenu from '@/components/flex-contextmenu';
 import { ctxActionEnum } from '@/components/flex-contextmenu/config';
@@ -169,6 +170,13 @@ const Monitoring: React.FC<Props> = (props) => {
             loadIntervalData();
         }
     }
+
+    useEffect(() => {
+        if (lineStore.svgLaunchLineCode) {
+            const nextLineInfo = getCoreChartLineList().find(item => Number(item.value) === Number(lineStore.svgLaunchLineCode))!;
+            handleCompleteLineSelect(nextLineInfo);
+        }
+    }, [lineStore.svgLaunchLineCode])
 
     /**
      * @function
