@@ -102,6 +102,55 @@ export const buildEarlyWarnIcon = ({
 
 /**
  * @function
+ * @desc 构建路线选择的icon
+ * @param param0 
+ */
+export const buildLineSelectIcon = ({
+  group, lineCode, rootCoordinate, onClick
+}: {
+  group: d3.Selection<SVGGElement, unknown, HTMLElement, any>,
+  lineCode: string
+  rootCoordinate: { x: number; y: number },
+  onClick: any
+}) => {
+  const lineList = getCoreChartLineList();
+  let lineItem = lineList.find(item => Number(item.value) === Number(lineCode));
+  if (!lineItem) {
+    /** 如果没有，则默认返回10号线 */
+    lineItem = lineList.find(item => Number(item.value) === Number(10));
+  }
+
+  const { name, value, imgSrc } = lineItem!;
+  
+  /** 选择的路线icon底色 */
+  group.append('rect')
+      .attr('class', 'lineItemRect')
+      .attr('fill', `rgba(255, 255, 255, 0.2)`)
+      .attr('width', 60)
+      .attr('height', 35)
+      .attr('x', rootCoordinate.x)
+      .attr('y', rootCoordinate.y)
+      .attr('rx', 4)
+      .style('cursor', 'pointer')
+
+  const id = 'lineSelectIconImg';
+  group.append('g').attr('id', id);
+
+  const x = rootCoordinate.x + 5;
+  const y = rootCoordinate.y + 5;
+
+  fetch(imgSrc).then(async (response) => {
+      /** 添加图片 */
+      const svgBgGroup = SVG(`#${id}`);
+      const svgText = await response.text();
+      const loadedSvg = SVG().svg(svgText);
+      loadedSvg.size(50);
+      loadedSvg.addTo(svgBgGroup).attr('x', x).attr('y', y).on('click', onClick);
+    });
+}
+
+/**
+ * @function
  * @desc 构建路线选择弹窗
  * @param param0 
  */
@@ -111,28 +160,59 @@ export const buildLineModalGroup = ({
   group: d3.Selection<SVGGElement, unknown, HTMLElement, any>,
   rootCoordinate: { x: number; y: number }
 }) => {
+  /** 绘制整体的菜单底色 */
+  group.append('rect')
+      .attr('fill', 'rgba(108, 108, 108, 0.8)')
+      .attr('width', 150)
+      .attr('height', 155)
+      .attr('rx', 10)
+      .attr('x', rootCoordinate.x)
+      .attr('y', rootCoordinate.y);
+
+  /** 配置菜单列表 */
   const lineList = getCoreChartLineList();
   lineList.forEach((lineItem, index) => {
     const { name, value, imgSrc } = lineItem;
-    const x = rootCoordinate.x;
-    const y = rootCoordinate.y + (index + 1) * 30;
-    const lineItemGroup = group.append('g').attr('class', 'lineItem');
+    const x = rootCoordinate.x + 10;
+    const y = rootCoordinate.y - 20 + (index + 1) * 34;
+    const id = `lineItem${value}`;
+    const lineItemGroup = group.append('g').attr('id', id);
+    
+    /** 绘制单个路线的菜单底色 */
+    group.append('rect')
+      .attr('class', 'lineItemRect')
+      .attr('fill', `transparent`)
+      .attr('width', 140)
+      .attr('height', 33)
+      .attr('x', rootCoordinate.x + 5)
+      .attr('y', y - 4)
+      .attr('rx', 4)
+      .style('cursor', 'pointer')
+      .on('mouseenter', (curNode) => {
+        const nodeTarget = curNode.target;
+        nodeTarget.setAttribute('fill', 'rgba(255, 255, 255, 0.2)');
+      })
+      .on('mouseleave', (curNode) => {
+        const nodeTarget = curNode.target;
+        nodeTarget.setAttribute('fill', 'transparent');
+      });
 
-    lineItemGroup
-      .append('img')
-      .attr('src', imgSrc)
-      .attr('width', 150)
-      .attr('height', 50)
-      .attr('x', x)
-      .attr('y', y)
+    fetch(imgSrc).then(async (response) => {
+      /** 添加图片 */
+      const svgBgGroup = SVG(`#${id}`);
+      const svgText = await response.text();
+      const loadedSvg = SVG().svg(svgText);
+      loadedSvg.size(50);
+      loadedSvg.addTo(svgBgGroup).attr('x', x).attr('y', y);
 
-    lineItemGroup.append('text')
-      .text(name)
-      .attr('font-size', '15px')
-      .attr('lineCode', value)
-      .style('fill', '#fff')
-      .attr('x', x + 100)
-      .attr('y', y)
+      /** 添加文字 */
+      lineItemGroup.append('text')
+        .text(name)
+        .attr('font-size', '14px')
+        .attr('lineCode', value)
+        .style('fill', '#b9b9b9')
+        .attr('x', x + 60)
+        .attr('y', y + 17)
+    });
   });
-  
 }

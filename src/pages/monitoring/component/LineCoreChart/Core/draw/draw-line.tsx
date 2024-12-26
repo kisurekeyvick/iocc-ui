@@ -9,7 +9,8 @@ import {
   yardDriver199IconPath,
   buildTrainTroubleIcon,
   buildEarlyWarnIcon,
-  buildLineModalGroup
+  buildLineModalGroup,
+  buildLineSelectIcon
 } from './config';
 import EventEmitter from '@/utils/eventEmitter';
 import { storageEnum, storageEnumDefaultValue } from '@/service/enum/storageEnum';
@@ -55,7 +56,11 @@ type outerPayloadKey = keyof IOuterPayload;
 type ID3Selection = d3.Selection<any, unknown, HTMLElement, any>;
 
 /** 路线选择modal */
-const lineModalGroupId = 'lineModalGroup';
+const lineModalGroupIdList = {
+  root: 'lineSelectGroup',
+  modal: 'lineSelectModal',
+  icon: 'lineSelectIcon'
+};
 /** 人员信息卡片的id名 */
 // const personGroupId = 'personInfo';
 /** 单辆列车的class名字 */
@@ -2167,10 +2172,12 @@ export class D3DrawLine {
         const trainDom = trainNode as HTMLElement;
         return trainDom.contains(target);
       });
-
       if (!isInRangeTarget) {
         // this.hiddenPersonInfo();
       }
+
+      /** 监听路线选择点击 */
+      this.listenLineModalClickBySvgClick(event);
     });
   };
 
@@ -2230,60 +2237,73 @@ export class D3DrawLine {
 
   /**
    * @function
+   * @desc 监听路线点击，用于显影路线按钮和弹窗
+   * @param event 
+   */
+  listenLineModalClickBySvgClick = (event: MouseEvent) => {
+    const target = event.target as HTMLElement;
+    const lineModal = d3.select(`#${lineModalGroupIdList.modal}`);
+    const lineIcon = d3.select(`#${lineModalGroupIdList.icon}`);
+    const isInRangeLineModal: any = lineModal.nodes().find((trainNode) => {
+      const trainDom = trainNode as HTMLElement;
+      return trainDom.contains(target);
+    });
+    const isInRangeLineIcon: any = lineIcon.nodes().find((trainNode) => {
+      const trainDom = trainNode as HTMLElement;
+      return trainDom.contains(target);
+    });
+
+    if (!isInRangeLineModal && !isInRangeLineIcon) {
+      /** 不在弹窗、不在路线icon范围内，则隐藏路线选择弹窗 */
+      this.toggleShowLineModal(false);
+    } else if (isInRangeLineModal) {
+      /** 选择完成路线之后，则应酬路线选择弹窗 */
+      this.toggleShowLineModal(false);
+    }
+  }
+
+  /**
+   * @function
    * @desc 绘制路线弹窗
    */
   drawLineModalGroup = () => {
-    const oldNode = d3.select(`#${lineModalGroupId}`);
+    const oldNode = d3.select(`#${lineModalGroupIdList.root}`);
     oldNode && oldNode.remove();
-    
+
+    /** 根节点 */
+    const lineModalRootGroup = this.metroGroup.append('g').attr('id', lineModalGroupIdList.root)
+    /** 更节点坐标 */
+    const rootCoordinate = { x: 0, y: 0 };
+
+    /** 路线选中组 */
+    const lineSelectedIconGroup = lineModalRootGroup.append('g').attr('id', lineModalGroupIdList.icon)
+      .style('cursor', 'pointer');
+
+    buildLineSelectIcon({
+      group: lineSelectedIconGroup,
+      lineCode: this.lineCode,
+      rootCoordinate,
+      onClick: () => {
+        this.toggleShowLineModal(true);
+      }
+    });
+
     /** 路线组 */
-    const linesGroup = this.metroGroup
-      .append('g').attr('id', lineModalGroupId);
-    const rootCoordinate = { x: 100, y: 100 };
+    const lineSelectModalGroup = lineModalRootGroup.append('g').attr('id', lineModalGroupIdList.modal)
+      .attr('visibility', 'hidden');
+    
     buildLineModalGroup({
-      group: linesGroup,
+      group: lineSelectModalGroup,
       rootCoordinate
     });
   }
-
+  
   /**
    * @function
    * @desc 关闭路线弹窗
    */
-  closeLineModal = () => {
-    d3.select(`#${lineModalGroupId}`).attr('visibility', 'hidden');
+  toggleShowLineModal = (bool: boolean) => {
+    d3.select(`#${lineModalGroupIdList.modal}`).attr('visibility', bool ? '' : 'hidden');
+    d3.select(`#${lineModalGroupIdList.icon}`).attr('visibility', bool ? 'hidden' : '');
   }
-
-  /**
-   * @function
-   * @desc 隐藏工作人员信息
-   */
-  // hiddenPersonInfo = () => {
-  //   d3.select(`#${personGroupId}`).attr('visibility', 'hidden');
-  // };
-
-  /**
-   * @function
-   * @desc 展示工作人员信息
-   * @param personInfo
-   */
-  // showPersonInfo = (personInfo: any) => {
-  //   const personGroup = d3.select('#personInfo');
-  //   const { stationInfo } = personInfo;
-  //   const { x, y, linePoint } = stationInfo;
-
-  //   /** 设置展示的内容信息 */
-  //   personGroup.select('');
-
-  //   /** 绘制连线 */
-  //   personGroup
-  //     .append('path')
-  //     .attr('id', 'lineLink')
-  //     .attr('stroke', '#fff')
-  //     .attr('fill', 'none')
-  //     .attr('stroke-width', 1.5)
-  //     .attr('d', 'M' + (x + 25) + ',' + (y + 25) + linePoint);
-
-  //   personGroup.attr('visibility', 'show');
-  // };
 }
