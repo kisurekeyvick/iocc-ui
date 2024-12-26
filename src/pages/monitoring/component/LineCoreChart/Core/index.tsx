@@ -391,6 +391,8 @@ const Core: FC<IProps> = (props: IProps) => {
     svgInstance.drawStationsGroup();
     /** 绘制列车(移动) */
     svgInstance.drawTrainsGroup();
+    /** 绘制路线弹窗 */
+    svgInstance.drawLineModalGroup();
     // TODO: 点击站台，展示人员信息
     // svgInstance.drawPersonInfoGroup();
     /** 初始化缩放事件 */

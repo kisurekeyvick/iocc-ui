@@ -1,8 +1,11 @@
-import { G, Path, SVG,Timeline} from '@svgdotjs/svg.js';
+import Line1Pic from '@/assets/img/collaborative/SHM_Line_1_icon.svg';
+import Line5Pic from '@/assets/img/collaborative/SHM_Line_5_icon.svg';
+import Line9Pic from '@/assets/img/collaborative/SHM_Line_9_icon.svg';
+import Line10Pic from '@/assets/img/collaborative/SHM_Line_10_icon.svg';
+import aaa from '../../../../../../assets'
 
-/** 列车 path */
-export const trainPath =
-  'M7.1,14.6l-1.3-1V4.4c0-1.2-0.9-2.1-2.1-2.1h-7.1c-1.2,0-2.1,0.9-2.1,2.1v9.2l-1.3,1C-7,14.8-7,15-6.8,15.5c0,0.1,0.1,0.1,0.2,0.1c0.1,0,0.2,0,0.3-0.1l2.3-1.5c0,0,0.9,0,8.5,0l2.1,1.5c0.1,0.1,0.2,0.1,0.3,0.1s0.2,0,0.3-0.1C7.2,15,7.2,14.8,7.1,14.6z M-3.5,12.1c-0.5,0-0.9-0.4-0.9-0.9c0-0.5,0.4-0.9,0.9-0.9c0.5,0,0.9,0.4,0.9,0.9C-2.5,11.8-2.9,12.1-3.5,12.1z M-2.1,9c-1.2,0-2.2-0.2-2.2-1.2V5.4c0-1.1,0.9-1.7,2-1.7c0.1,0.1,4.6,0,5.3,0c0.6,0,1.6,0.7,1.6,1.7v1.7c0,1-1,1.9-2.2,1.9L-2.1,9L-2.1,9z M3.8,12.1c-0.5,0-0.9-0.4-0.9-0.9c0-0.5,0.4-0.9,0.9-0.9c0.5,0,0.9,0.4,0.9,0.9C4.7,11.8,4.3,12.1,3.8,12.1z';
+import { G, Path, SVG,Timeline} from '@svgdotjs/svg.js';
+import { getCoreChartLineList } from '@/pages/monitoring/component/LineSelect/lineConfig';
 
 export const waitingDriverIconPath =
   'M225.4,254.7c-0.9,0.8-2.1,1.4-3.4,1.4s-2.5-0.5-3.5-1.4c-2.3,1.2-3.8,2.7-3.8,5.5h14.5\
@@ -19,31 +22,6 @@ export const yardDriver199IconPath =
 C23.7,619.8,22.2,618.3,20,617.1z M15.5,617.3c2.3,0,4.1-1.9,4.1-4.2s-1.8-4.2-4.1-4.2s-4.1,1.9-4.1,4.2\
 C12.4,615.5,14.3,617.3,15.5,617.3z';
 
-/** 列车警告 */
-export const trainWarning = {
-  one: 'M310.3,80c-0.9,2.1-2.1,3.9-3.6,5.4c-1.5,1.5-3.3,2.7-5.4,3.6c-2.1,0.9-4.3,1.3-6.6,1.3c-2.3,0-4.6-0.4-6.6-1.3c-2.1-0.9-3.9-2.1-5.4-3.6c-1.5-1.5-2.7-3.3-3.6-5.4c-0.9-2.1-1.3-4.3-1.3-6.6c0-2.3,0.4-4.5,1.3-6.6c0.9-2.1,2.1-3.8,3.6-5.4c1.5-1.5,3.3-2.7,5.4-3.6c2.1-0.9,4.3-1.3,6.6-1.3c2.3,0,4.5,0.4,6.6,1.3c2.1,0.9,3.8,2.1,5.4,3.6c1.5,1.5,2.7,3.3,3.6,5.4c0.9,2.1,1.3,4.3,1.3,6.6C311.7,75.7,311.2,77.9,310.3,80L310.3,80z',
-  two: 'M294.7,80.3c-1.4,0-2.5,1.1-2.5,2.5c0,1.4,1.1,2.5,2.5,2.5c1.4,0,2.5-1.1,2.5-2.5C297.1,81.4,296,80.3,294.7,80.3L294.7,80.3z',
-  three:
-    'M294.7,77.9c-0.7,0-1.2-1.1-1.2-2.6l-1.2-11.5c0-1.4,1.1-2.6,2.5-2.6c1.4,0,2.5,1.1,2.5,2.6l-1.2,11.5C295.9,76.7,295.4,77.9,294.7,77.9L294.7,77.9z',
-};
-export const hornSvg: Record<string, any> = {
-  1: 'M511.219 58.483l-227.213 227.313h-161.038c-41.846 0-75.781 33.935-75.781 75.781v303.097c0 41.882 33.935 75.782 75.781 75.782h161.037l227.213 227.377c41.845 0 75.748-33.934 75.748-75.78v-757.789c0.001-41.846-33.901-75.781-75.746-75.781zM511.219 889.427l-198.83-219.372h-189.421v-303.093h189.421l198.83-219.402v741.868z',
-  2: 'M960.31 546.395c7.483 0 13.534-14.892 13.534-33.239s-6.051-33.239-13.534-33.239h-94.755c-7.482 0-13.533 14.889-13.533 33.239 0 18.347 6.051 33.239 13.533 33.239h94.755z',
-  3: 'M970.582 116.844c6.484-3.743 4.277-19.663-4.897-35.552s-21.858-25.759-28.341-22.017l-82.059 47.376c-6.483 3.743-4.277 19.663 4.897 35.552s21.859 25.758 28.342 22.016l82.058-47.375z',
-  4: 'M970.582 909.47c6.484 3.743 4.277 19.662-4.897 35.553-9.174 15.888-21.858 25.759-28.341 22.016l-82.059-47.376c-6.483-3.743-4.277-19.662 4.897-35.552 9.174-15.889 21.859-25.758 28.342-22.016l82.058 47.375z',
-  5: 'M640.286 683.412c-6.756-18.186-4.889-35.436 13.299-42.194 45.93-21.204 67.853-62.464 73.459-114.215 6.541-60.379-22.355-115.869-72.24-138.725-16.317-10.496-23.073-28.677-12.579-44.995 10.497-16.316 28.683-23.073 44.995-12.579 73.893 42.911 118.17 117.522 108.828 203.777-7.477 69.002-49.452 134.269-113.569 162.23-14.983 8.481-35.070 2.914-42.193-13.294z',
-  fill: '#272636',
-};
-// <g id="exclamation">
-// <path class="st23" d="M310.3,80c-0.9,2.1-2.1,3.9-3.6,5.4c-1.5,1.5-3.3,2.7-5.4,3.6c-2.1,0.9-4.3,1.3-6.6,1.3
-//     c-2.3,0-4.6-0.4-6.6-1.3c-2.1-0.9-3.9-2.1-5.4-3.6c-1.5-1.5-2.7-3.3-3.6-5.4c-0.9-2.1-1.3-4.3-1.3-6.6c0-2.3,0.4-4.5,1.3-6.6
-//     c0.9-2.1,2.1-3.8,3.6-5.4c1.5-1.5,3.3-2.7,5.4-3.6c2.1-0.9,4.3-1.3,6.6-1.3c2.3,0,4.5,0.4,6.6,1.3c2.1,0.9,3.8,2.1,5.4,3.6
-//     c1.5,1.5,2.7,3.3,3.6,5.4c0.9,2.1,1.3,4.3,1.3,6.6C311.7,75.7,311.2,77.9,310.3,80L310.3,80z" fill="#fff"/>
-// <path class="st3" d="M294.7,80.3c-1.4,0-2.5,1.1-2.5,2.5c0,1.4,1.1,2.5,2.5,2.5c1.4,0,2.5-1.1,2.5-2.5
-//     C297.1,81.4,296,80.3,294.7,80.3L294.7,80.3z" fill="#fff"/>
-// <path class="st3" d="M294.7,77.9c-0.7,0-1.2-1.1-1.2-2.6l-1.2-11.5c0-1.4,1.1-2.6,2.5-2.6c1.4,0,2.5,1.1,2.5,2.6l-1.2,11.5
-//     C295.9,76.7,295.4,77.9,294.7,77.9L294.7,77.9z" fill="#fff" />
-// </g>
 
 /** y轴放大3倍对标值 */
 export const yCoordinate = [
@@ -124,64 +102,37 @@ export const buildEarlyWarnIcon = ({
 
 /**
  * @function
- * @desc 生成随机颜色
- * @returns 
- */
-const getLoadRateColor = () => {
-  const colorList = ['#fbcd56', '#f74d88', '#7471ef']
-  const max = 2;
-  const min = 0;
-  const color = colorList[Math.floor(Math.random() * (max - min + 1)) + min]
-  return color;
-}
-
-interface IBuildTrainBottomBarParams {
-  /** 列车车厢数 */
-  trainCarriageCount: number
-  /** 满载率信息 */
-  capacityList: any[]
-  /** 列车图标组 */
-  group: G
-}
-
-/**
- * @function
- * @desc 构建列车底部bar
+ * @desc 构建路线选择弹窗
  * @param param0 
  */
-export const buildTrainBottomBar = ({
-  trainCarriageCount,
-  capacityList,
-  group
-}: IBuildTrainBottomBarParams) => {
+export const buildLineModalGroup = ({
+  group, rootCoordinate
+}: {
+  group: d3.Selection<SVGGElement, unknown, HTMLElement, any>,
+  rootCoordinate: { x: number; y: number }
+}) => {
+  const lineList = getCoreChartLineList();
+  lineList.forEach((lineItem, index) => {
+    const { name, value, imgSrc } = lineItem;
+    const x = rootCoordinate.x;
+    const y = rootCoordinate.y + (index + 1) * 30;
+    const lineItemGroup = group.append('g').attr('class', 'lineItem');
 
-  
-  //未知,舒适,较拥挤,拥挤 ['#CCCCCC', '#99CC00', '#FFCC00', '#FF6666'] 
-  const colorList = [
-    'rgba(204, 204, 204, 1)',
-    'rgba(153, 204, 0, 1)',
-    'rgba(255, 204, 0, 1)',
-    'rgba(255, 102, 102, 1)'
-  ];
+    lineItemGroup
+      .append('img')
+      .attr('src', imgSrc)
+      .attr('width', 150)
+      .attr('height', 50)
+      .attr('x', x)
+      .attr('y', y)
 
+    lineItemGroup.append('text')
+      .text(name)
+      .attr('font-size', '15px')
+      .attr('lineCode', value)
+      .style('fill', '#fff')
+      .attr('x', x + 100)
+      .attr('y', y)
+  });
   
-  if (capacityList.length === 8) {
-    SVG().rect(2.9, 1.6).x(23.5).y(5.5).fill(colorList[capacityList[0]+1]).stroke({ color: "#FFFFFF", width: 0.4845 }).addTo(group);
-    SVG().rect(2.9, 1.6).x(20.6).y(10.5).fill(colorList[capacityList[1]+1]).addTo(group);
-    SVG().rect(2.9, 1.6).x(17.7).y(8.5).fill(colorList[capacityList[2]+1]).addTo(group);
-    SVG().rect(2.9, 1.6).x(14.8).y(9.5).fill(colorList[capacityList[3]+1]).addTo(group);
-    SVG().rect(2.9, 1.6).x(11.9).y(7.5).fill(colorList[capacityList[4]+1]).addTo(group);
-    SVG().rect(2.9, 1.6).x(9.0).y(15.5).fill(colorList[capacityList[5]+1]).addTo(group);
-    SVG().rect(2.9, 1.6).x(6.1).y(15.5).fill(colorList[capacityList[6]+1]).addTo(group);
-    SVG().rect(2.9, 1.6).x(3.2).y(15.5).fill(colorList[capacityList[7]+1]).addTo(group);
-  } else if (capacityList.length === 6) {
-    SVG().rect(3.9, 1.6).x(22.6).y(13.5).fill(colorList[capacityList[0]+1]).stroke({ color: "#FFFFFF", width: 0.15 }).addTo(group);
-    SVG().rect(3.9, 1.6).x(18.7).y(13.5).fill(colorList[capacityList[1]+1]).stroke({ color: "#FFFFFF", width: 0.15 }).addTo(group);
-    SVG().rect(3.9, 1.6).x(14.8).y(13.5).fill(colorList[capacityList[2]+1]).stroke({ color: "#FFFFFF", width: 0.15 }).addTo(group);
-    SVG().rect(3.9, 1.6).x(10.9).y(13.5).fill(colorList[capacityList[3]+1]).stroke({ color: "#FFFFFF", width: 0.15 }).addTo(group);
-    SVG().rect(3.9, 1.6).x(7.0).y(13.5).fill(colorList[capacityList[4]+1]).stroke({ color: "#FFFFFF", width: 0.15 }).addTo(group);
-    SVG().rect(3.9, 1.6).x(3.2).y(13.5).fill(colorList[capacityList[5]+1]).stroke({ color: "#FFFFFF", width: 0.15 }).addTo(group);
-  }else{
-    console.error("满载路capacityList长度不正确！")
-  }
 }

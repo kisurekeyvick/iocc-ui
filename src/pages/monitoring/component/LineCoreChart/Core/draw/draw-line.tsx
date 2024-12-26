@@ -4,14 +4,12 @@ import { Env as env } from '@/api/env';
 import { G, Path, SVG,Timeline} from '@svgdotjs/svg.js';
 import {
   getYCoordinate,
-  trainPath,
   waitingDriverIconPath,
   yardDriver198IconPath,
   yardDriver199IconPath,
-  trainWarning,
   buildTrainTroubleIcon,
   buildEarlyWarnIcon,
-  buildTrainBottomBar
+  buildLineModalGroup
 } from './config';
 import EventEmitter from '@/utils/eventEmitter';
 import { storageEnum, storageEnumDefaultValue } from '@/service/enum/storageEnum';
@@ -56,8 +54,10 @@ export interface IOuterPayload {
 type outerPayloadKey = keyof IOuterPayload;
 type ID3Selection = d3.Selection<any, unknown, HTMLElement, any>;
 
+/** 路线选择modal */
+const lineModalGroupId = 'lineModalGroup';
 /** 人员信息卡片的id名 */
-const personGroupId = 'personInfo';
+// const personGroupId = 'personInfo';
 /** 单辆列车的class名字 */
 const trainItemClassName = 'trainGroup-item';
 
@@ -119,8 +119,8 @@ export class D3DrawLine {
     yardDriver: {},
     earlyWarnList: []
   };
-  eventEmit: EventEmitter;
 
+  eventEmit: EventEmitter;
 
   constructor({
     svgId,
@@ -158,7 +158,6 @@ export class D3DrawLine {
     this.maskList = maskList;
     /** 文字 */
     this.textList = textList;
-    // this.tspanList = tspanList;
 
     /** 地铁group */
     d3.select(`#metroGroup`).remove();
@@ -166,7 +165,6 @@ export class D3DrawLine {
     /** 添加整个svg的监听 */
     this.listenTotalSvgClick();
   }
-
 
   /**
    * @function
@@ -263,13 +261,6 @@ export class D3DrawLine {
     const rootSvgWidth = this.svgRoot.node().getBoundingClientRect().width;
     const rootSvgX = this.svgRoot.node().getBoundingClientRect().x;
     const rootSvgY = this.svgRoot.node().getBoundingClientRect().y;
-
-    /** svg真实内容宽度 */
-    // const metroHeight = this.metroGroup.node().getBoundingClientRect().height;
-    // const metroWidth = this.metroGroup.node().getBoundingClientRect().width;
-    // const metroX = this.metroGroup.node().getBoundingClientRect().x;
-    // const metroY = this.metroGroup.node().getBoundingClientRect().y;
-
 
     /** 缩放比例 */
     let scale = (rootSvgWidth-40) / defaultScaleInfo.svgWidth;
@@ -394,24 +385,6 @@ export class D3DrawLine {
       if (SVG('#' + platform_svg_id + '_Group')) {
         //终于看开爱回不来
         console.info("终于看开爱回不来")
-
-        //集合啦
-        /**
-          platform_svg_id+"_platformDoorL"
-          platform_svg_id+"_platformDoorR"
-          platform_svg_id+"_passengerFlow-1"
-          platform_svg_id+"_passengerFlow-2"
-          platform_svg_id+"_passengerFlow-3"
-          platform_svg_id+"_passengerFlow-4"
-          platform_svg_id+"_passengerFlow-5"
-          platform_svg_id+"_passengerFlow-6"
-          platform_svg_id+"_staff_Numbers"
-          platform_svg_id+"_staff_Group"        
-          platform_svg_id+"_speaker-1"
-          platform_svg_id+"_speaker-2"
-          platform_svg_id+"_speaker-3"      
-        */
-
 
         // Deal with the platform color select
         let platformDoorColor = '#b3b3b3';
@@ -1870,73 +1843,6 @@ export class D3DrawLine {
 
   /**
    * @function
-   * @desc 构建人员信息坐标
-   * @param trainX
-   * @param trainY
-   */
-  // buildPersonInfoCoordinates = (trainX: number, trainY: number) => {
-  //   /** 默认向右，超过1260往左 */
-  //   const maxRangeX = document.body.clientWidth;
-  //   /** 默认往下，Y轴最大不能超过638 */
-  //   const maxRangeY = document.body.clientHeight;
-  //   /** 背景图宽度 */
-  //   const bGWidth = 470;
-  //   const bGHeight = 220;
-  //   /** 背景图所在的X坐标 */
-  //   const bGX = trainX + bGWidth + 10 > maxRangeX ? trainX  - 10 : trainX + 10; //520;
-  //   /** 背景图所在的Y坐标 */
-  //   const bGY = trainY + bGHeight + 10 > maxRangeY ? trainY - bGHeight - 10 : trainY + 10; //300;
-  //   /** 用户头像的距离 */
-  //   const userPhotoDustance = 370;
-  //   /** 左右文案的间距 */
-  //   const leftRightDistance = 150;
-  //   /** 左右文案距离顶部的距离 */
-  //   const leftRightTop = 30;
-
-  //   return {
-  //     backgroundCoordinates: {
-  //       x: bGX,
-  //       y: bGY,
-  //       width: bGWidth,
-  //       height: bGHeight,
-  //     },
-  //     userPhotoCoordinates: {
-  //       x: bGX + userPhotoDustance,
-  //       y: bGY + 30,
-  //       width: 90,
-  //       height: 90,
-  //     },
-  //     userNameCoordinates: {
-  //       x: bGX + 40 + 60,
-  //       y: bGY + 40,
-  //     },
-  //     leftCoordinates: {
-  //       distanceY: 30,
-  //       labelCd: {
-  //         x: bGX + 40 + 70,
-  //         y: bGY + leftRightTop + 40,
-  //       },
-  //       valueCd: {
-  //         x: bGX + 105 - 18 + 20,
-  //         y: bGY + leftRightTop + 40,
-  //       },
-  //     },
-  //     rightCoordinates: {
-  //       distanceY: 30,
-  //       labelCd: {
-  //         x: bGX + leftRightDistance + 30 + 105,
-  //         y: bGY + leftRightTop + 40,
-  //       },
-  //       valueCd: {
-  //         x: bGX + leftRightDistance + 132,
-  //         y: bGY + leftRightTop + 40,
-  //       },
-  //     },
-  //   };
-  // };
-
-  /**
-   * @function
    * @desc 绘制弹窗信息
    * @param personInfo  人员的信息
    */
@@ -2159,53 +2065,6 @@ export class D3DrawLine {
 
   /**
    * @function
-   * @desc 构建车站信息坐标
-   * @param x
-   * @param y
-   */
-  // buildStatioInfoCoordinates(x: number, y: number, length: number) {
-  //   /** 默认向右，超过1260往左 */
-  //   const maxRangeX = document.body.clientWidth;
-  //   /** 默认往下，Y轴最大不能超过638 */
-  //   const maxRangeY = document.body.clientHeight;
-  //   /** 左右文案的间距 */
-  //   const leftRightDistance = 150;
-  //   /** 左侧距离 */
-  //   const marginLeft = 100;
-  //   /** 顶部距离 */
-  //   const marginTop = 40;
-  //   /** 背景图宽度 */
-  //   const bGWidth = 350;
-  //   const bGHeight = length * marginTop + 20;
-  //   /** 背景图所在的X坐标 */
-  //   const bGX = x + bGWidth + 50 > maxRangeX ? x - bGWidth - 50 : x + 50; //520;
-  //   /** 背景图所在的Y坐标 */
-  //   const bGY = y + bGHeight + 50 > maxRangeY ? y - bGHeight - 50 : y + 50; //300;
-
-  //   return {
-  //     backgroundCoordinates: {
-  //       x: bGX,
-  //       y: bGY,
-  //       width: bGWidth,
-  //       height: bGHeight,
-  //     },
-  //     table: {
-  //       labelCd: {
-  //         x: bGX + marginLeft,
-  //         y: bGY + marginTop,
-  //       },
-  //       XDistance: 100,
-  //       valueCd: {
-  //         x: bGX + marginLeft + leftRightDistance,
-  //         y: bGY + marginTop,
-  //       },
-  //       YDistance: 30,
-  //     },
-  //   };
-  // }
-
-  /**
-   * @function
    * @desc 车库鼠标移入事件
    */
   listenYardMouseDown = () => {
@@ -2277,10 +2136,6 @@ export class D3DrawLine {
       }
 
       const userInfo = isInRangeTarget.getAttribute('userInfo') || '';
-      // const circleDom = isInRangeTarget.childNodes[0];
-      // const xVal = circleDom?.getAttribute('cx') || event.offsetX;
-      // const yVal = circleDom?.getAttribute('cy') || event.offsetY;
-
       const { userCode, userName, trainNum } = JSON.parse(userInfo);
 
       /**
@@ -2298,72 +2153,6 @@ export class D3DrawLine {
           userCode, userName, trainNum
         }
       });
-      /**
-       * TODO: 调用接口获取信息数据
-       */
-      // const lineCode = this.lineCode;
-      // const loadUserInfo = async function (user: String) {
-      //   return await new Promise(async (resolve, reject) => {
-      //     const data = api.loadUserInfo({
-      //       data: {
-      //         line: lineCode,
-      //         userName: user,
-      //       },
-      //     });
-
-      //     resolve(data);
-      //   });
-      // };
-
-      // loadUserInfo(userCode).then((res: any) => {
-      //   const {
-      //     status,
-      //     dept,
-      //     trainCode,
-      //     carriageCode,
-      //     workingTimeByDay,
-      //     workingTimeByWeek,
-      //     serviceLength,
-      //     mileageByDay,
-      //     mileageByMonth,
-      //     mileageInAll,
-      //     skillLevel,
-      //     phoneNumber,
-      //     managementLevel,
-      //     starRating,
-      //     accumulatedSafetyMiles,
-      //   } = res?.data || {};
-
-      //   this.drawPersonInfoGroup(
-      //     {
-      //       userCode,
-      //       userName,
-      //       trainNum,
-      //       status,
-      //       dept,
-      //       trainCode,
-      //       carriageCode,
-      //       workingTimeByDay,
-      //       workingTimeByWeek,
-      //       serviceLength,
-      //       mileageByDay,
-      //       mileageByMonth,
-      //       mileageInAll,
-      //       skillLevel, //技能等级 0=上岗证,1=初级,2=中级,3=高级,4=技师
-      //       phoneNumber, //联系方式
-      //       managementLevel, //分层管理 0=绿牌司机,1=黄牌司机,2=红牌司机
-      //       starRating, //星级评定 -1=不合格,0=不参评,1=1星,2=2星,3=3星
-      //       accumulatedSafetyMiles, //累计安全里程
-      //     },
-      //     {
-      //       trainCoordinates: {
-      //         trainX: xVal,
-      //         trainY: yVal,
-      //       },
-      //     },
-      //   );
-      // });
-    // });
   };
 
   /**
@@ -2438,6 +2227,32 @@ export class D3DrawLine {
         d3.zoomIdentity.translate((0 - locateDir) * scale, offsetY).scale(scale),
       );
   };
+
+  /**
+   * @function
+   * @desc 绘制路线弹窗
+   */
+  drawLineModalGroup = () => {
+    const oldNode = d3.select(`#${lineModalGroupId}`);
+    oldNode && oldNode.remove();
+    
+    /** 路线组 */
+    const linesGroup = this.metroGroup
+      .append('g').attr('id', lineModalGroupId);
+    const rootCoordinate = { x: 100, y: 100 };
+    buildLineModalGroup({
+      group: linesGroup,
+      rootCoordinate
+    });
+  }
+
+  /**
+   * @function
+   * @desc 关闭路线弹窗
+   */
+  closeLineModal = () => {
+    d3.select(`#${lineModalGroupId}`).attr('visibility', 'hidden');
+  }
 
   /**
    * @function

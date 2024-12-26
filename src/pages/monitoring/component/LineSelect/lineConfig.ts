@@ -29,6 +29,18 @@ export interface ILineInfo {
 }
 
 /**
+ * @function
+ * @desc 注意！！！！此功能专门服务于lineCore组件仲得路线选择
+ * @returns 
+ */
+export const getCoreChartLineList = () => [
+  { name: '轨道一号线',  value: '01', imgSrc: Line1Pic, linkUrl: getLinkUrl('01'), rgbValue: '235,7,57',},
+  { name: '轨道五号线',  value: '05', imgSrc: Line5Pic, linkUrl: getLinkUrl('05'), rgbValue: '162,76,200',},
+  { name: '轨道九号线',  value: '09', imgSrc: Line9Pic, linkUrl: getLinkUrl('09'), rgbValue: '120,199,235',},
+  { name: '轨道十号线',  value: '10', imgSrc: Line10Pic, linkUrl: getLinkUrl('10'), rgbValue: '193,167,226',},
+]
+
+/**
  * ❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤
  * @desc 后续如果新增路线，需要在 getTotalLine 中配置路线信息，切记！！！！！！！
  * @returns

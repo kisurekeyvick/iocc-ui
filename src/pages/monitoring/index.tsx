@@ -289,47 +289,51 @@ const Monitoring: React.FC<Props> = (props) => {
      * @desc 鼠标右击
      * @param e 
      */
-    const listenCtxMenuEvent = (e: any) => {
-        e.preventDefault();
-        setContentMenuProps({
-            position: { x: e.clientX, y: e.clientY },
-            isOpen: true
-        });
-    }
+    // const listenCtxMenuEvent = (e: any) => {
+    //     e.preventDefault();
+    //     setContentMenuProps({
+    //         position: { x: e.clientX, y: e.clientY },
+    //         isOpen: true
+    //     });
+    // }
 
     /**
      * @function
      * @desc 编辑菜单
      */
-    const handleCloseCtxMenu = () => {
-        contentMenuProps.isOpen && setContentMenuProps({
-            ...contentMenuProps,
-            isOpen: false
-        });
-    }
+    // const handleCloseCtxMenu = () => {
+    //     contentMenuProps.isOpen && setContentMenuProps({
+    //         ...contentMenuProps,
+    //         isOpen: false
+    //     });
+    // }
 
     /**
      * @function
      * @desc 响应右击菜单中的按钮
      * @param action 
      */
-    const handleEchoCtxMenu = (action: ctxActionEnum) => {
-        if (action === ctxActionEnum.CHOOSELINE) {
-            /** 点击展示线路选择 */
-            setLineSelectProps({
-                ...lineSelectProps,
-                show: true,
-                selectedLineInfo: { ...lineInfo },
-            });
-        }
-    }
+    // const handleEchoCtxMenu = (action: ctxActionEnum) => {
+    //     if (action === ctxActionEnum.CHOOSELINE) {
+    //         /** 点击展示线路选择 */
+    //         setLineSelectProps({
+    //             ...lineSelectProps,
+    //             show: true,
+    //             selectedLineInfo: { ...lineInfo },
+    //         });
+    //     }
+    // }
 
     useEffect(() => {
         /** 执行初始化页面的配置数据 */
         initPageInfo();
 
         window.addEventListener('resize', listenResize);
-        window.addEventListener('contextmenu', listenCtxMenuEvent);
+        // window.addEventListener('contextmenu', listenCtxMenuEvent);
+
+        setTimeout(() => {
+            lineStore.refreshLineChart();
+        }, 1000 * 2)
 
         return () => {
             clearInterval(intervalRef.current!.loadAtsStatus!);
@@ -338,7 +342,7 @@ const Monitoring: React.FC<Props> = (props) => {
             clearInterval(intervalRef.current!.loadVehicleStatus!);
             clearInterval(intervalRef.current!.loadStationStatus!);
             window.removeEventListener('resize', listenResize);
-            window.removeEventListener('contextmenu', listenCtxMenuEvent)
+            // window.removeEventListener('contextmenu', listenCtxMenuEvent);
         };
     }, [])
 
@@ -350,9 +354,9 @@ const Monitoring: React.FC<Props> = (props) => {
     return (
         <div className={styles.Monitoring}
             style={{ width: `${width}px`, height: `${height}px` }}
-            onClick={() => handleCloseCtxMenu()}
+            // onClick={() => handleCloseCtxMenu()}
         >
-            {lineSelectProps.show && (
+            {/* {lineSelectProps.show && (
                 <LineSelect
                     {...lineSelectProps}
                     onClose={() => handleCloseLineSelect()}
@@ -365,20 +369,22 @@ const Monitoring: React.FC<Props> = (props) => {
                     onCancel={() => handleCloseLineSetting()}
                     onComplete={(res: any) => handleCompleteLineSetting(res)}
                 />
-            ) }
+            ) } */}
 
-            { lineStore.showLineChart.visible && (
+            {/* 后面需要恢复 */}
+            {/* { lineStore.showLineChart.visible && (
                 <LineCoreChart />
-            ) }
+            ) } */}
+            <LineCoreChart />
 
-            <FlexContentMenu 
+            {/* <FlexContentMenu 
                 isOpen={contentMenuProps.isOpen}
                 position={contentMenuProps.position}
                 onClose={() => handleCloseCtxMenu()}
                 onEcho={(e: ctxActionEnum) => handleEchoCtxMenu(e)}
-            />
+            /> */}
 
-            { showATS && (<LineATS />) }
+            {/* { showATS && (<LineATS />) } */}
         </div>
     )
 }
