@@ -37,7 +37,17 @@ const QuickLogin: FC = () => {
         const urlToken = newUrlToken || oldUrlToken;
         const lineCode = getHashQuery('lineCode');
         const redirect = getHashQuery('redirect');
+        const width = getHashQuery('width');
+        const height = getHashQuery('height');
         urlToken && appStore.setToken(urlToken, true);
+
+        if (width && height) {
+            /** 更新页面尺寸 */
+            appStore.updateChartSize({ 
+                width: Number(width), 
+                height: Number(height) 
+            });
+        }
 
         if (lineCode) {
             appStore.updateAppLineCode(lineCode);
