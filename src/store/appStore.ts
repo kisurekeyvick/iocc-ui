@@ -42,6 +42,8 @@ export interface IChartSize {
 export const appStore = makeAutoObservable<{
     token: string
     setToken: (token: string, needDecrypt?: boolean) => void
+    inWhiteList: boolean
+    setInWhiteList: (bool: boolean) => void
     lineCode: string
     updateAppLineCode: (lineCode: string) => void
     troubleTrainColor: string
@@ -75,6 +77,12 @@ export const appStore = makeAutoObservable<{
             this.token = token;
             Storage.set(storageEnum.TOKEN, token);
         }
+    },
+    /** 是否在白名单 */
+    inWhiteList: Storage.get(storageEnum.INWHITELIST) || false,
+    setInWhiteList(bool: boolean) {
+        this.inWhiteList = bool;
+        Storage.set(storageEnum.INWHITELIST, bool);
     },
     /** 路线 */
     lineCode: Storage.get(storageEnum.CURRENTLINECODE) || Env.defaultLineCode,

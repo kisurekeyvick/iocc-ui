@@ -27,7 +27,7 @@ const QuickLogin: FC = () => {
                 navigate(`/monitoring`, { replace: true });
             }
         }).catch((err) => {
-            navigate(`/login`, { replace: true });
+            navigate(`/`, { replace: true });
         });
     }
 
@@ -39,7 +39,13 @@ const QuickLogin: FC = () => {
         const redirect = getHashQuery('redirect');
         const width = getHashQuery('width');
         const height = getHashQuery('height');
+        const inWhiteList = getHashQuery('inWhiteList');
         urlToken && appStore.setToken(urlToken, true);
+
+        if (inWhiteList === 'true') {
+            console.log('app in whiteList');
+            appStore.setInWhiteList(true);
+        }
 
         if (width && height) {
             /** 更新页面尺寸 */

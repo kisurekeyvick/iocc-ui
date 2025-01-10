@@ -1,6 +1,8 @@
 export enum storageEnum {
     /** token */
     TOKEN = 'IOCC_UI_TOKEN',
+    /** 是否处于白名单 */
+    INWHITELIST = 'IOCC_UI_INWHITELIST',
     /** refreshToken */
     REFRESHTOKEN = 'IOCC_UI_REFRESHTOKEN',
     /** 用户信息 */

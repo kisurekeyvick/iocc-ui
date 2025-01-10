@@ -96,8 +96,12 @@ class Request {
   private interceptorReq() {
     this.instance.interceptors.request.use(
       (config) => {
-        const token = Storage.get(storageEnum.TOKEN);
-        config.headers['Authorization'] = token || 'Bearer test1';
+        const inWhiteList = Storage.get(storageEnum.INWHITELIST);
+        if (!inWhiteList) {
+          const token = Storage.get(storageEnum.TOKEN);
+          config.headers['Authorization'] = token || 'Bearer test1';
+        }
+        
         return config;
       },
       (error) => error,
