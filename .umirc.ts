@@ -13,9 +13,9 @@ export default defineConfig({
   favicons: ['./stFavicon.ico'],
   title: '智慧地铁综合指挥中心',
   outputPath: 'dist/iocc-ui',
-  history: {
-    type: 'hash'
-  },
+  // history: {
+  //   type: 'hash'
+  // },
   hash: true, 
   base: process.env.NODE_ENV === 'production' ? '/iocc-ui/' : '/',
   publicPath: process.env.NODE_ENV === 'production' ? '/iocc-ui/' : '/',

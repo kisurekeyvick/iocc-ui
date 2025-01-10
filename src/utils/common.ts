@@ -77,9 +77,32 @@ export const loopRunFunction = (func: Function, time: number) => {
  * @param func 
  * @returns 
  */
-export const getHashQuery = (key: string, func?: string) => {
+export const getUrlQuery = (key: string, func?: string) => {
+    if (window.location.hash) {
+        return getQuery({
+            key, 
+            func, 
+            urlPath: window.location.hash
+        });
+    } else {
+        return getQuery({
+            key, 
+            func, 
+            urlPath:window.location.href
+        });
+    }
+}
+
+/**
+ * @function
+ * @desc 获取哈希路由参数
+ * @param key 
+ * @param func 
+ * @returns 
+ */
+export const getQuery = ({ key, func, urlPath }: { key: string, func?: string, urlPath: string }) => {
     let reg = new RegExp('(^|&)' + key + '=([^&]*)(&|$)');
-    let query = window.location.hash.replace(/.*\?/, '');
+    let query = urlPath.replace(/.*\?/, '');
     let r = query.substr(0).match(reg);
     if (r !== null) {
       if (!func || func === 'decodeURI' || typeof func === 'undefined') {
@@ -93,6 +116,7 @@ export const getHashQuery = (key: string, func?: string) => {
       return null;
     }
 }
+
 
 /**
  * @function

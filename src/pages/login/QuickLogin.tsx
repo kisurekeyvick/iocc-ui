@@ -2,7 +2,7 @@ import { FC, useEffect, useRef, useState } from 'react';
 import { loadUserInfo, loadUserLinePermission } from '@/pages/login/config';
 import appStore from '@/store/appStore';
 import lineStore from '@/store/lineStore';
-import { getHashQuery } from '@/utils/common';
+import { getUrlQuery } from '@/utils/common';
 import { useNavigate, useLocation } from 'react-router-dom';
 import './QuickLogin.scss';
 
@@ -32,14 +32,14 @@ const QuickLogin: FC = () => {
     }
 
     useEffect(() => {
-        const oldUrlToken = getHashQuery('datamonitorToken');
-        const newUrlToken = getHashQuery('token');
+        const oldUrlToken = getUrlQuery('datamonitorToken');
+        const newUrlToken = getUrlQuery('token');
         const urlToken = newUrlToken || oldUrlToken;
-        const lineCode = getHashQuery('lineCode');
-        const redirect = getHashQuery('redirect');
-        const width = getHashQuery('width');
-        const height = getHashQuery('height');
-        const inWhiteList = getHashQuery('inWhiteList');
+        const lineCode = getUrlQuery('lineCode');
+        const redirect = getUrlQuery('redirect');
+        const width = getUrlQuery('width');
+        const height = getUrlQuery('height');
+        const inWhiteList = getUrlQuery('inWhiteList');
         urlToken && appStore.setToken(urlToken, true);
 
         if (inWhiteList === 'true') {
