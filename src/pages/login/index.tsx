@@ -118,30 +118,30 @@ const LoginForm: FC = () => {
    * @param form
    */
   const onFinished = async () => {
-    Storage.set(storageEnum.PERMISSIONLINELIST, ['1', '5', '10', '18']);
-    appStore.setToken('HHLKHKHKLHLKJHKHKHLK', false);
-    navigate({ pathname: '/monitoring' }, { replace: true });
+    // Storage.set(storageEnum.PERMISSIONLINELIST, ['1', '5', '10', '18']);
+    // appStore.setToken('HHLKHKHKLHLKJHKHKHLK', false);
+    // navigate({ pathname: '/monitoring' }, { replace: true });
       
-    // api
-    //   .postLogin({
-    //     username: loginFormData.username,
-    //     password: convertPasswordToAscii(loginFormData.password),
-    //     code: loginFormData.verifyCode,
-    //     uuid: verifyCodeInfo.codeUUID,
-    //   })
-    //   .then(async (res) => {
-    //     if (res.code === 200) {
-    //       console.log(res.data);
-    //       const { access_token } = res.data;
-    //       appStore.setToken(access_token);
-    //       await loadUserLinePermission();
-    //       const userInfo = await loadUserInfo();
-    //       Storage.set(storageEnum.USERINFO, userInfo);
-    //       navigate({ pathname: '/monitoring' }, { replace: true });
-    //     }
-    //   }).finally(() => {
-    //     refreshVerifyCode();
-    //   });
+    api
+      .postLogin({
+        username: loginFormData.username,
+        password: convertPasswordToAscii(loginFormData.password),
+        code: loginFormData.verifyCode,
+        uuid: verifyCodeInfo.codeUUID,
+      })
+      .then(async (res) => {
+        if (res.code === 200) {
+          console.log(res.data);
+          const { access_token } = res.data;
+          appStore.setToken(access_token);
+          await loadUserLinePermission();
+          // const userInfo = await loadUserInfo();
+          // Storage.set(storageEnum.USERINFO, userInfo);
+          navigate({ pathname: '/monitoring' }, { replace: true });
+        }
+      }).finally(() => {
+        refreshVerifyCode();
+      });
   };
 
   /**
