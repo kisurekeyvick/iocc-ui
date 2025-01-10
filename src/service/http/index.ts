@@ -97,6 +97,7 @@ class Request {
     this.instance.interceptors.request.use(
       (config) => {
         const inWhiteList = Storage.get(storageEnum.INWHITELIST);
+        console.log('inWhiteList', inWhiteList)
         if (!inWhiteList) {
           const token = Storage.get(storageEnum.TOKEN);
           config.headers['Authorization'] = token || 'Bearer test1';

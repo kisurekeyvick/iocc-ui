@@ -2,6 +2,8 @@ import { FC, useEffect, useRef, useState } from 'react';
 import { loadUserInfo, loadUserLinePermission } from '@/pages/login/config';
 import appStore from '@/store/appStore';
 import lineStore from '@/store/lineStore';
+import { storageEnum } from '@/service/enum/storageEnum';
+import { Storage } from '@/utils/storage';
 import { getUrlQuery } from '@/utils/common';
 import { useNavigate, useLocation } from 'react-router-dom';
 import './QuickLogin.scss';
@@ -31,6 +33,29 @@ const QuickLogin: FC = () => {
         });
     }
 
+    /**
+     * @function
+     * @desc 白名单登录
+     * @param param0 
+     */
+    const handleWhiteListQuickLogin = ({
+        inWhiteList
+    }: {
+        inWhiteList: boolean
+    }) => {
+        if (inWhiteList) {
+            /** 如果是白名单，则直接进入页面 */
+            if (redirectRef.current) {
+                navigate(`/${redirectRef.current}`, { replace: true });
+            } else {
+                navigate(`/monitoring`, { replace: true });
+            }
+        } else {
+            /** 不在白名单，则按照正常流程执行 */
+            handleQuickLogin();
+        }
+    }
+
     useEffect(() => {
         const oldUrlToken = getUrlQuery('datamonitorToken');
         const newUrlToken = getUrlQuery('token');
@@ -40,12 +65,7 @@ const QuickLogin: FC = () => {
         const width = getUrlQuery('width');
         const height = getUrlQuery('height');
         const inWhiteList = getUrlQuery('inWhiteList');
-        urlToken && appStore.setToken(urlToken, true);
-
-        if (inWhiteList === 'true') {
-            console.log('app in whiteList');
-            appStore.setInWhiteList(true);
-        }
+        urlToken && appStore.setToken(urlToken, false);
 
         if (width && height) {
             /** 更新页面尺寸 */
@@ -59,9 +79,17 @@ const QuickLogin: FC = () => {
             appStore.updateAppLineCode(lineCode);
             lineStore.updateAppLineCode(lineCode);
         }
+
+        if (inWhiteList === 'true') {
+            console.log('app in whiteList');
+            appStore.setInWhiteList(true);
+        }
         
         redirectRef.current = redirect || '';
-        handleQuickLogin();
+
+        handleWhiteListQuickLogin({
+            inWhiteList: inWhiteList === 'true',
+        });
     }, []);
 
     return (
