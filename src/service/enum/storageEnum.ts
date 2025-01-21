@@ -17,6 +17,8 @@ export enum storageEnum {
     CACHELINESETTING = 'IOCC_UI_CUSTOM_CACHELINESETTING',
     /** 缓存路线设置信息【数据源自用户通过接口存储获取， 涉及HTTP请求】*/
     HTTPCACHELINESETTING = 'IOCC_UI_HTTP_CACHELINESETTING',
+    /** 页面尺寸 */
+    CHARTSIZE = 'IOCC_UI_CHARTSIZE',
 
     /** 应急事件信息 */
     EmergencyEvent = 'IOCC_UI_EMERGENCYEVENT',

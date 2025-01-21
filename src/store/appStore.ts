@@ -128,9 +128,10 @@ export const appStore = makeAutoObservable<{
         };
     },
     /** 页面尺寸 */
-    chartSize: { width: 7680, height: 500 },
+    chartSize: Storage.get(storageEnum.CHARTSIZE) || { width: 7680, height: 500 },
     updateChartSize(chartSize) {
         this.chartSize = chartSize;
+        Storage.set(storageEnum.CHARTSIZE, chartSize);
     },
 });
 

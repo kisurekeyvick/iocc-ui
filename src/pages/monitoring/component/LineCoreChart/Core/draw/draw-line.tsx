@@ -307,6 +307,7 @@ export class D3DrawLine {
       const svgBgGroup = SVG('#svgBgGroup');
       const theme = "_" + appStore.lineTheme.themeType;
       /** reading svg backgroud in suitable theme */
+      console.info("%c 加载的路线图：line/lineSVG_"+this.lineCode+theme+".svg", 'color: #fff; background: #a5a00b; padding: 6px 24px; border-radius: 4px;');
       const response = await fetch("./line/lineSVG_"+this.lineCode+theme+".svg");
       if (!response.ok) {
         throw new Error('Failed to load the SVG file.');

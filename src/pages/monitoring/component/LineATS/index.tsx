@@ -8,7 +8,7 @@ import {
 import DraggableBox from '@/components/draggableBox';
 import type { IDrableEcho } from '@/components/DraggableBox/config';
 import { updatSizeToVHAndVW } from '@/utils/datav';
-import { AimOutlined } from '@ant-design/icons';
+import { AimOutlined, DoubleRightOutlined, DoubleLeftOutlined } from '@ant-design/icons';
 import { Storage } from '@/utils/storage';
 import lineStore from '@/store/lineStore';
 import { debounce } from 'lodash';
@@ -26,7 +26,7 @@ const LineATS: FC<IProps> = (props) => {
     const { cssStyle } = props;
     const { ATSStatus } = lineStore;
     const [trainNumShow, setFormValue] = useState<string>(Storage.get(storageEnum.LINETRAINNUMSHOW));
-
+    const [simpleView, setSimpleView] = useState<boolean>(true);
     const dragActionRef = useRef<IDrableEcho['action']>('movingStop');
 
     /**
@@ -61,6 +61,10 @@ const LineATS: FC<IProps> = (props) => {
         dragActionRef.current = event.action;
     }
 
+    const toggleSimpleView = () => {
+        setSimpleView(!simpleView);
+    }
+
     return (
         <DraggableBox
             initPosition={{ 
@@ -83,14 +87,28 @@ const LineATS: FC<IProps> = (props) => {
                         <AimOutlined />
                     </Tooltip>
                 </span>
-                <Tag color={ATSStatus ? '#7cb305' : '#cd201f'}>
-                    ATS通讯状态：{ATSStatus ? '正常' : '丢失'}
-                </Tag>
-                <Radio.Group defaultValue={trainNumShow} onChange={handleChangeRadio}>
-                    <Radio value={'train_num_act'}><span className='radio-name'>车号</span></Radio>
-                    <Radio value={'train_number'}><span className='radio-name'>车次号</span></Radio>
-                    <Radio value={'management_level_display'}><span className='radio-name'>司机分层信息</span></Radio>
-                </Radio.Group>
+
+                <span 
+                    className={`adapter-page__icon ${simpleView ? 'expand' : 'shrink'}`}
+                    onClick={() => toggleSimpleView()}
+                >
+                    <Tooltip placement="top" title={`${simpleView ? '展开ATS' : '收缩ATS'}`}>
+                        { simpleView ? (<DoubleRightOutlined />) : (<DoubleLeftOutlined />) }
+                    </Tooltip>
+                </span>
+
+                {
+                    !simpleView && (<>
+                        <Tag color={ATSStatus ? '#7cb305' : '#cd201f'}>
+                            ATS通讯状态：{ATSStatus ? '正常' : '丢失'}
+                        </Tag>
+                        <Radio.Group defaultValue={trainNumShow} onChange={handleChangeRadio}>
+                            <Radio value={'train_num_act'}><span className='radio-name'>车号</span></Radio>
+                            <Radio value={'train_number'}><span className='radio-name'>车次号</span></Radio>
+                            <Radio value={'management_level_display'}><span className='radio-name'>司机分层信息</span></Radio>
+                        </Radio.Group>
+                    </>)
+                }
             </div>
         </DraggableBox>
     )

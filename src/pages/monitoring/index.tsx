@@ -45,7 +45,7 @@ interface Props {
 
 const Monitoring: React.FC<Props> = (props) => {
     const navigate = useNavigate();
-    const [showATS, setShowATS] = useState<boolean>(false);
+    const [showATS, setShowATS] = useState<boolean>(true);
     /** 当前路线信息 */
     const [lineInfo, setLineInfo] = useState<ILineInfo>(getDefaultLineInfo());
     /** 定时器 */
@@ -392,7 +392,7 @@ const Monitoring: React.FC<Props> = (props) => {
                 onEcho={(e: ctxActionEnum) => handleEchoCtxMenu(e)}
             /> */}
 
-            {/* { showATS && (<LineATS />) } */}
+            { showATS && (<LineATS />) }
         </div>
     )
 }
