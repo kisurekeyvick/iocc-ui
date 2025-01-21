@@ -666,6 +666,7 @@ const getDefaultParams = () => ({
         method: 'GET',
         data: {
           ...getDefaultParams(),
+          isCommandCenter: 1,
         },
       });
       return useRequest(params);
@@ -677,6 +678,7 @@ const getDefaultParams = () => ({
         method: 'GET',
         data: {
           ...getDefaultParams(),
+          isCommandCenter: 1,
         },
       });
       return useRequest(params);
@@ -688,6 +690,7 @@ const getDefaultParams = () => ({
         method: 'GET',
         data: {
           ...getDefaultParams(),
+          isCommandCenter: 1,
         },
       });
       return useRequest(params);
