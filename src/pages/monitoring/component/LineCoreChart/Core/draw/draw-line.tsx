@@ -33,7 +33,6 @@ export interface IDrawLine {
   maskList: Array<any>;
   spZoneList: Array<any>;
   textList: Array<any>;
-  lineCode: string;
 }
 
 export interface IOuterPayload {
@@ -101,8 +100,6 @@ export class D3DrawLine {
   zoom: d3.ZoomBehavior<Element, unknown> | null = null;
   zoomEvent: d3.Selection<any, unknown, HTMLElement, any> | null = null;
 
-  /** 路线 */
-  lineCode: string;
   /** 【列车的长度】为30 */
   trainLenth: number = 30;
   /** 整体放大比例 */
@@ -140,7 +137,6 @@ export class D3DrawLine {
     maskList,
     spZoneList,
     textList,
-    lineCode,
   }: IDrawLine) {
     /** 事件订阅 */
     this.eventEmit = new EventEmitter();
@@ -158,8 +154,6 @@ export class D3DrawLine {
     this.stationLineList = stationLineList;
     /** 车库绘制 */
     this.yardList = yardList;
-    /** 路线 */
-    this.lineCode = lineCode;
 
     this.spZoneList = spZoneList;
     this.maskList = maskList;
@@ -307,13 +301,15 @@ export class D3DrawLine {
       const svgBgGroup = SVG('#svgBgGroup');
       const theme = "_" + appStore.lineTheme.themeType;
       /** reading svg backgroud in suitable theme */
-      console.info("%c 加载的路线图：line/lineSVG_"+this.lineCode+theme+".svg", 'color: #fff; background: #a5a00b; padding: 6px 24px; border-radius: 4px;');
-      const response = await fetch("./line/lineSVG_"+this.lineCode+theme+".svg");
+      const svgValue = "./line/lineSVG_"+lineStore.lineCode+theme+".svg";
+      console.warn(`%c当前切换路线底图为：${svgValue}`, 'background: #071834; color: #fff; padding: 12px 12px; border-radius: 4px; font-weight: 600; font-size: 24px;');
+
+      const response = await fetch(svgValue);
       if (!response.ok) {
         throw new Error('Failed to load the SVG file.');
       }
       const svgText = await response.text();
-
+      console.warn(`%c当前切换路线${svgValue}底图加载完成`, 'background: #071834; color: #fff; padding: 12px 12px; border-radius: 4px; font-weight: 600; font-size: 24px;');
       const loadedSvg = SVG().svg(svgText);
       loadedSvg.size(width, height);
       loadedSvg.addTo(svgBgGroup);
@@ -1774,15 +1770,6 @@ export class D3DrawLine {
 
   /**
    * @function
-   * @desc 更新路线
-   * @param lineCode
-   */
-  updateLineCode(lineCode: string) {
-    this.lineCode = lineCode;
-  }
-
-  /**
-   * @function
    * @desc 列车点击事件监听
    * 定义符合 EventListener 接口的函数
    * @param trainGroup
@@ -1942,7 +1929,7 @@ export class D3DrawLine {
 
     buildLineSelectIcon({
       group: lineSelectedIconGroup,
-      lineCode: this.lineCode,
+      lineCode: lineStore.lineCode,
       rootCoordinate,
       onClick: () => {
         this.toggleShowLineModal(true);
@@ -1957,11 +1944,12 @@ export class D3DrawLine {
       group: lineSelectModalGroup,
       rootCoordinate,
       onClick: (lineCode: string) => {
-        this.lineCode = lineCode;
-        this.eventEmit.publish(EventEmitEnum.LINECODECHANGE, {
-          action: EventEmitEnum.LINECODECHANGE,
-          payload: lineCode,
-        });
+        lineStore.updateAppLineCode(lineCode);
+        // this.eventEmit.publish(EventEmitEnum.LINECODECHANGE, {
+        //   action: EventEmitEnum.LINECODECHANGE,
+        //   payload: lineCode,
+        // });
+        lineStore.refreshLineChart();
       }
     });
   }

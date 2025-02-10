@@ -136,9 +136,9 @@ const Core: FC<IProps> = (props: IProps) => {
       locationChart(payload);
     } else if (action === lineActionEnum.LINECODECHANGE) {
       /** 路线发生改变 */
-      if (svgGroupRef.current) {
-        svgGroupRef.current!.updateLineCode(payload.lineCode);
-      }
+      // if (svgGroupRef.current) {
+      //   svgGroupRef.current!.updateLineCode(payload.lineCode);
+      // }
     } else if (action === lineActionEnum.REFRESHLINECHART) {
       /** 重新渲染路线图 */
       refreshChart(payload);
@@ -221,16 +221,11 @@ const Core: FC<IProps> = (props: IProps) => {
       circleList, routeList, stationList, stationNameList,
       yardList, maskList, spZoneList, textList,
     });
-
-    if (!svgGroupRef.current) {
-      svgGroupRef.current!.updateLineCode(props.lineCode);
-    }
   }
 
   useEffect(() => {
     /** 关系表 */
     const { trainStatusList, stationRouteRelationList = [] } = props;
-    console.log('trainStatusList', trainStatusList);
     // console.log(`
     //   关系表：${stationRouteRelationList}
     //   ---------
@@ -382,7 +377,6 @@ const Core: FC<IProps> = (props: IProps) => {
       maskList,
       spZoneList,
       textList,
-      lineCode: props.lineCode,
     });
     /** 缓存svgInstance实例 */
     svgGroupRef.current = svgInstance;

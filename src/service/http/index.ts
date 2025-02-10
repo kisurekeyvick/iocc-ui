@@ -97,8 +97,8 @@ class Request {
     this.instance.interceptors.request.use(
       (config) => {
         const inWhiteList = Storage.get(storageEnum.INWHITELIST);
-        console.log('inWhiteList', inWhiteList)
         if (!inWhiteList) {
+          // message.info('请注意，当前项目未处于白名单中，请检查url链接是否包含inWhiteList=true参数~~~')
           const token = Storage.get(storageEnum.TOKEN);
           config.headers['Authorization'] = token || 'Bearer test1';
         }
