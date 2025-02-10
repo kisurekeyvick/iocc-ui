@@ -269,7 +269,7 @@ const Monitoring: React.FC<Props> = (props) => {
         loadFirstRenderData();
 
         /** 加载定时数据 */
-        // loadIntervalData();
+        loadIntervalData();
     }
 
     /**
