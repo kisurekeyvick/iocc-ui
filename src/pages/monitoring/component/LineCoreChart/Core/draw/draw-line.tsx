@@ -1945,11 +1945,12 @@ export class D3DrawLine {
       rootCoordinate,
       onClick: (lineCode: string) => {
         lineStore.updateAppLineCode(lineCode);
+        lineStore.setSvgLaunchLineCode(lineCode);
         // this.eventEmit.publish(EventEmitEnum.LINECODECHANGE, {
         //   action: EventEmitEnum.LINECODECHANGE,
         //   payload: lineCode,
         // });
-        lineStore.refreshLineChart();
+        // lineStore.refreshLineChart();
       }
     });
   }
