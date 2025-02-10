@@ -97,20 +97,22 @@ const LoginForm: FC = () => {
    * @desc 加载用户拥有的路线
    */
   const loadUserLinePermission = () => {
-    return new Promise((resolve) => {
-      api.userLinePermission().then(res => {
-          if (res.code === 200) {
-              const { rows } = res;
-              const lineList: string[] = rows.map((item: any) => item.lineCode);
-              /** 本地缓存权限内可以看的路线 */
-              Storage.set(storageEnum.PERMISSIONLINELIST, lineList);
-          }
+    const lineCodeList = ['01', '05', '09', '10'];
+    return Promise.resolve(lineCodeList);
+    // return new Promise((resolve) => {
+    //   api.userLinePermission().then(res => {
+    //       if (res.code === 200) {
+    //           const { rows } = res;
+    //           const lineList: string[] = rows.map((item: any) => item.lineCode);
+    //           /** 本地缓存权限内可以看的路线 */
+    //           Storage.set(storageEnum.PERMISSIONLINELIST, lineList);
+    //       }
 
-          resolve('');
-      }).catch(() => {
-          resolve('');
-      });
-    });
+    //       resolve('');
+    //   }).catch(() => {
+    //       resolve('');
+    //   });
+    // });
   }
 
   /**
