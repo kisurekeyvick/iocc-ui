@@ -251,8 +251,8 @@ export class D3DrawLine {
     const defaultScaleInfo = {
       scale: 1, //默认缩放1
       /** 缩放比例为1下，SVG的尺寸指定 */
-      svgWidth: appStore.chartSize.width,
-      svgHeight: appStore.chartSize.height,
+      svgWidth: 7680, //appStore.chartSize.width,
+      svgHeight: 360, //appStore.chartSize.height,
       /** 如果没有超过该数值，则不做X轴偏移 */
       offsetXVal: 0,
     };
@@ -260,8 +260,8 @@ export class D3DrawLine {
     /** svg外壳宽度 */
     const rootSvgHeight = this.svgRoot.node().getBoundingClientRect().height;
     const rootSvgWidth = this.svgRoot.node().getBoundingClientRect().width;
-    const rootSvgX = this.svgRoot.node().getBoundingClientRect().x;
-    const rootSvgY = this.svgRoot.node().getBoundingClientRect().y;
+    // const rootSvgX = this.svgRoot.node().getBoundingClientRect().x;
+    // const rootSvgY = this.svgRoot.node().getBoundingClientRect().y;
 
     /** 缩放比例 */
     let scale = (rootSvgWidth-40) / defaultScaleInfo.svgWidth;

@@ -67,13 +67,13 @@ const QuickLogin: FC = () => {
         const inWhiteList = getUrlQuery('inWhiteList');
         urlToken && appStore.setToken(urlToken, false);
 
-        if (width && height) {
-            /** 更新页面尺寸 */
-            appStore.updateChartSize({ 
-                width: Number(width), 
-                height: Number(height) 
-            });
-        }
+        // if (width && height) {
+        //     /** 更新页面尺寸 */
+        //     appStore.updateChartSize({ 
+        //         width: Number(width), 
+        //         height: Number(height) 
+        //     });
+        // }
 
         if (lineCode) {
             appStore.updateAppLineCode(lineCode);
