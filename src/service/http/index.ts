@@ -204,7 +204,14 @@ class Request {
               Storage.set(storageEnum.TOKEN, null);
             //   appStore.setToken('');
             //   appStore.setPageStatus('loginPage');
-              window.location.href = `/`;
+              if ( process.env.NODE_ENV !== 'development') {
+                /** 线上环境 */
+                window.location.href = `/iocc-ui/`;
+              } else {
+                /** 本地环境 */
+                window.location.href = `/`;
+              }
+              
               resolve(false);
             }
         });

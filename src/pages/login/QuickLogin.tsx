@@ -18,10 +18,10 @@ const QuickLogin: FC = () => {
      * @desc 快速登录
      * @returns 
      */
-    const handleQuickLogin = () => {
+    const handleQuickLogin = (inWhiteList: boolean) => {
         Promise.all([
-            loadUserLinePermission(),
-            loadUserInfo()
+            loadUserLinePermission(inWhiteList),
+            loadUserInfo(inWhiteList)
         ]).then(() => {
             if (redirectRef.current) {
                 navigate(`/${redirectRef.current}`, { replace: true });
@@ -43,17 +43,18 @@ const QuickLogin: FC = () => {
     }: {
         inWhiteList: boolean
     }) => {
-        if (inWhiteList) {
-            /** 如果是白名单，则直接进入页面 */
-            if (redirectRef.current) {
-                navigate(`/${redirectRef.current}`, { replace: true });
-            } else {
-                navigate(`/monitoring`, { replace: true });
-            }
-        } else {
-            /** 不在白名单，则按照正常流程执行 */
-            handleQuickLogin();
-        }
+        handleQuickLogin(inWhiteList);
+        // if (inWhiteList) {
+        //     /** 如果是白名单，则直接进入页面 */
+        //     if (redirectRef.current) {
+        //         navigate(`/${redirectRef.current}`, { replace: true });
+        //     } else {
+        //         navigate(`/monitoring`, { replace: true });
+        //     }
+        // } else {
+        //     /** 不在白名单，则按照正常流程执行 */
+        //     handleQuickLogin(inWhiteList);
+        // }
     }
 
     useEffect(() => {
