@@ -335,7 +335,6 @@ const Monitoring: React.FC<Props> = (props) => {
     useEffect(() => {
         /** 执行初始化页面的配置数据 */
         initPageInfo();
-        message.info('page init')
 
         window.addEventListener('resize', listenResize);
         // window.addEventListener('contextmenu', listenCtxMenuEvent);
