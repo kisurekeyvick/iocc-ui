@@ -36,7 +36,7 @@ export interface IFormValue extends ICustomSetting, ILineSetting {
 
 const getDefaultCustomCache = (): ICustomSetting => ({
     trainNumType: 1,
-    assistDebug: false,
+    assistDebug: true,
     trainIconTrainNoColor: '#000000', 
     trainIconUserNameColor: '#000000',
     useThemeType: 'default',
