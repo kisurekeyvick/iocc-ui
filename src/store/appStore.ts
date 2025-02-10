@@ -63,6 +63,8 @@ export const appStore = makeAutoObservable<{
     /** 图表/页面尺寸大小 */
     chartSize: IChartSize
     updateChartSize: (chartSize: IChartSize) => void
+    svgSize: IChartSize
+    updateSvgSize: (chartSize: IChartSize) => void
 }>({
     token: Storage.get(storageEnum.TOKEN) || '',
     setToken(token: string, needDecrypt: boolean = false) {
@@ -132,6 +134,11 @@ export const appStore = makeAutoObservable<{
     updateChartSize(chartSize) {
         this.chartSize = chartSize;
         Storage.set(storageEnum.CHARTSIZE, chartSize);
+    },
+    svgSize: Storage.get(storageEnum.SVGSIZE) || { width: 7680, height: 360 },
+    updateSvgSize(svgSize) {
+        this.svgSize = svgSize;
+        Storage.set(storageEnum.SVGSIZE, svgSize);
     },
 });
 

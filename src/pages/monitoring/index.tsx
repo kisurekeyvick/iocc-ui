@@ -1,7 +1,7 @@
 import LineCoreChart from '@/pages/monitoring/component/LineCoreChart';
 import LineATS from '@/pages/monitoring/component/LineATS';
 import { useEffect, useState, useRef, useMemo } from 'react';
-import { Modal } from 'antd';
+import { Modal, message } from 'antd';
 import { ExclamationCircleFilled } from '@ant-design/icons';
 import { useNavigate, history, useLocation } from 'umi';
 import { cloneDeep, debounce } from 'lodash';
@@ -335,6 +335,7 @@ const Monitoring: React.FC<Props> = (props) => {
     useEffect(() => {
         /** 执行初始化页面的配置数据 */
         initPageInfo();
+        message.info('page init')
 
         window.addEventListener('resize', listenResize);
         // window.addEventListener('contextmenu', listenCtxMenuEvent);

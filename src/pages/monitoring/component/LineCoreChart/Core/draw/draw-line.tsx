@@ -251,8 +251,8 @@ export class D3DrawLine {
     const defaultScaleInfo = {
       scale: 1, //默认缩放1
       /** 缩放比例为1下，SVG的尺寸指定 */
-      svgWidth: 7680, //appStore.chartSize.width,
-      svgHeight: 360, //appStore.chartSize.height,
+      svgWidth: appStore.chartSize.width,
+      svgHeight: appStore.chartSize.height,
       /** 如果没有超过该数值，则不做X轴偏移 */
       offsetXVal: 0,
     };
@@ -293,7 +293,7 @@ export class D3DrawLine {
    * @desc 加载svg文件作为背景
    */
      loadSvgBgGroup = async() => {
-      const { width, height } = appStore.chartSize;
+      const { width, height } = appStore.svgSize;
       /** 路线组 */
       this.metroGroup.append('g').attr('id', 'svgBgGroup');
   

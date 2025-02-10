@@ -19,6 +19,8 @@ export enum storageEnum {
     HTTPCACHELINESETTING = 'IOCC_UI_HTTP_CACHELINESETTING',
     /** 页面尺寸 */
     CHARTSIZE = 'IOCC_UI_CHARTSIZE',
+    /** svg尺寸 */
+    SVGSIZE = 'IOCC_UI_SVGSIZE',
 
     /** 应急事件信息 */
     EmergencyEvent = 'IOCC_UI_EMERGENCYEVENT',
