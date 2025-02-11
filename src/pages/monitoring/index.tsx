@@ -361,7 +361,7 @@ const Monitoring: React.FC<Props> = (props) => {
 
     return (
         <div className={styles.Monitoring}
-            style={{ width: `${width}px`, height: `${height}px` }}
+            // style={{ width: `${width}px`, height: `${height}px` }}
             // onClick={() => handleCloseCtxMenu()}
         >
             {/* {lineSelectProps.show && (

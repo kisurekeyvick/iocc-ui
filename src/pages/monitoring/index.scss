@@ -23,15 +23,7 @@ $bottomHeight: vh(274);
 
 .Monitoring {
     background-color: #000;
-    overflow-y: hidden;
-    overflow-x: auto;
-}
-
-.lineChart {
-    height: 100vh;
+    overflow: hidden;
     width: 100vw;
-
-    .lineChartContent {
-        animation: fadeInUp ease-in-out 0.4s;
-    }
+    height: 100vh;
 }
