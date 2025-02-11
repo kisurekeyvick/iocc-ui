@@ -419,9 +419,9 @@ const Core: FC<IProps> = (props: IProps) => {
   };
 
   const { width, height } = useMemo(() => {
-    const { width, height } = appStore.chartSize;
+    const { width, height } = appStore.svgSize;
     return { width, height }
-}, [appStore.chartSize])
+}, [appStore.svgSize])
 
   return (
     <svg

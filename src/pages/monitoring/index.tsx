@@ -354,10 +354,10 @@ const Monitoring: React.FC<Props> = (props) => {
         };
     }, [])
 
-    const { width, height } = useMemo(() => {
-        const { width, height } = appStore.chartSize;
-        return { width, height }
-    }, [appStore.chartSize])
+    // const { width, height } = useMemo(() => {
+    //     const { width, height } = appStore.chartSize;
+    //     return { width, height }
+    // }, [appStore.chartSize])
 
     return (
         <div className={styles.Monitoring}
