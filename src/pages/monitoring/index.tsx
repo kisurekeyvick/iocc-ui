@@ -213,7 +213,7 @@ const Monitoring: React.FC<Props> = (props) => {
         /** 加载列车警告 */
         loadTaskEarlyWarning();
         /** 加载路线图设置的数据 */
-        loadLineSetting();
+        // loadLineSetting();
     }
 
     /**
