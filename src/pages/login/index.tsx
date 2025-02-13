@@ -12,6 +12,7 @@ import Particles from 'react-tsparticles';
 import { loadFull } from 'tsparticles';
 import { useLanguage, usePicture } from '@/utils/i18';
 import { particlesOptions } from './config';
+import { loadUserLinePermission } from '@/pages/login/config';
 import './index.scss';
 
 interface ILoginFormData {
@@ -96,24 +97,25 @@ const LoginForm: FC = () => {
    * @function
    * @desc 加载用户拥有的路线
    */
-  const loadUserLinePermission = () => {
-    const lineCodeList = ['01', '05', '09', '10'];
-    return Promise.resolve(lineCodeList);
-    // return new Promise((resolve) => {
-    //   api.userLinePermission().then(res => {
-    //       if (res.code === 200) {
-    //           const { rows } = res;
-    //           const lineList: string[] = rows.map((item: any) => item.lineCode);
-    //           /** 本地缓存权限内可以看的路线 */
-    //           Storage.set(storageEnum.PERMISSIONLINELIST, lineList);
-    //       }
+  // const loadUserLinePermission = () => {
+  //   // const lineCodeList = ['01', '05', '09', '10'];
+  //   // Storage.set(storageEnum.PERMISSIONLINELIST, lineCodeList);
+  //   // return Promise.resolve(lineCodeList);
+  //   // return new Promise((resolve) => {
+  //   //   api.userLinePermission().then(res => {
+  //   //       if (res.code === 200) {
+  //   //           const { rows } = res;
+  //   //           const lineList: string[] = rows.map((item: any) => item.lineCode);
+  //   //           /** 本地缓存权限内可以看的路线 */
+  //   //           Storage.set(storageEnum.PERMISSIONLINELIST, lineList);
+  //   //       }
 
-    //       resolve('');
-    //   }).catch(() => {
-    //       resolve('');
-    //   });
-    // });
-  }
+  //   //       resolve('');
+  //   //   }).catch(() => {
+  //   //       resolve('');
+  //   //   });
+  //   // });
+  // }
 
   /**
    * 表单验证成功回调
@@ -136,7 +138,7 @@ const LoginForm: FC = () => {
           console.log(res.data);
           const { access_token } = res.data;
           appStore.setToken(access_token);
-          await loadUserLinePermission();
+          await loadUserLinePermission(false);
           // const userInfo = await loadUserInfo();
           // Storage.set(storageEnum.USERINFO, userInfo);
           navigate({ pathname: '/monitoring' }, { replace: true });
