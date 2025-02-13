@@ -10,6 +10,7 @@ import LogoImg from '@/assets/img/common/logo.png';
 import { api, lineApi } from '@/api';
 import Particles from 'react-tsparticles';
 import { loadFull } from 'tsparticles';
+import { getUrlQuery } from '@/utils/common';
 import { useLanguage, usePicture } from '@/utils/i18';
 import { particlesOptions } from './config';
 import { loadUserLinePermission } from '@/pages/login/config';
@@ -118,6 +119,24 @@ const LoginForm: FC = () => {
   // }
 
   /**
+   * @function
+   * @desc 获取是否在白名单中
+   */
+  const getInWhiteList = (): boolean => {
+    const inWhiteListQuery = getUrlQuery('inWhiteList');
+
+    if (inWhiteListQuery) {
+      /** 有查询参数 */
+      const bool = inWhiteListQuery === 'true'
+      appStore.setInWhiteList(bool);
+      return bool;
+    } else {
+      /** 没有参数 */
+      return appStore.inWhiteList;
+    }
+  }
+
+  /**
    * 表单验证成功回调
    * @param form
    */
@@ -125,7 +144,8 @@ const LoginForm: FC = () => {
     // Storage.set(storageEnum.PERMISSIONLINELIST, ['1', '5', '10', '18']);
     // appStore.setToken('HHLKHKHKLHLKJHKHKHLK', false);
     // navigate({ pathname: '/monitoring' }, { replace: true });
-      
+    const inWhiteList = getInWhiteList();
+    
     api
       .postLogin({
         username: loginFormData.username,
@@ -138,7 +158,7 @@ const LoginForm: FC = () => {
           console.log(res.data);
           const { access_token } = res.data;
           appStore.setToken(access_token);
-          await loadUserLinePermission(true);
+          await loadUserLinePermission(inWhiteList);
           // const userInfo = await loadUserInfo();
           // Storage.set(storageEnum.USERINFO, userInfo);
           navigate({ pathname: '/monitoring' }, { replace: true });
