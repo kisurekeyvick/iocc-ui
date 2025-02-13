@@ -138,7 +138,7 @@ const LoginForm: FC = () => {
           console.log(res.data);
           const { access_token } = res.data;
           appStore.setToken(access_token);
-          await loadUserLinePermission(false);
+          await loadUserLinePermission(true);
           // const userInfo = await loadUserInfo();
           // Storage.set(storageEnum.USERINFO, userInfo);
           navigate({ pathname: '/monitoring' }, { replace: true });
