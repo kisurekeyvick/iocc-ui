@@ -1,9 +1,3 @@
-# 项目结构说明
-+ monitoring
-```txt
-
-```
-
 # 快速登录功能 + 白名单
 ```txt
 快速登录支持url参数：token、lineCode、inWhiteList
