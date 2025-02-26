@@ -1,23 +1,12 @@
 import { makeAutoObservable, runInAction } from 'mobx';
 import { storageEnum } from '@/service/enum/storageEnum';
 import { Storage } from '@/utils/storage';
-import { getInitLineThemeStyle, IFormValue, getInitFormValue } from '@/pages/monitoring/component/LineSetting/config';
+import { IFormValue, getInitFormValue } from '@/pages/monitoring/component/LineSetting/config';
 import { decryptRSA, encryptRSA } from '@/utils/dataVJsencryptUtil';
 import { Env } from '@/api/env';
 
 export interface ILineTheme {
     themeType:string
-    monitorBgStyle: any
-    monitorTopSideColor: any
-    monitorTopCenterColor: any
-    monitorRightSwitch: {
-        select: any
-        unSelect: any
-    }
-    dataVLineColor: {
-        BorderBox13: any,
-        LineDecoration11: any
-    }
     [key: string]: any
 }
 
@@ -99,7 +88,7 @@ export const appStore = makeAutoObservable<{
         this.troubleTrainColor = color;
     },
     /** 路线主题 */
-    lineTheme: getInitLineThemeStyle(),
+    lineTheme: { themeType: 'default' },
     setLineTheme(lineTheme) {
         this.lineTheme = lineTheme;
     },

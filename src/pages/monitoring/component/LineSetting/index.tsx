@@ -21,6 +21,7 @@ import { api, lineApi } from '@/api';
 import { storageEnum, storageEnumDefaultValue } from '@/service/enum/storageEnum';
 import { Storage } from '@/utils/storage';
 import { getInitFormValue, buildLineThemeStyle } from './config';
+import { getDefaultCustomCache, getDefaultHttpCache } from '@/pages/monitoring/component/LineSetting/config';
 import type { IFormValue } from './config';
 import { SketchPicker } from 'react-color';
 import { DownOutlined } from '@ant-design/icons';
@@ -117,7 +118,13 @@ const LineSetting: FC<IProps> = (props) => {
     } = values;
 
     /** 更新路线主题 */
-    updateLineTheme(values);
+    const finalUpdateInfo = {
+      ...getDefaultCustomCache(),
+      ...getDefaultHttpCache(),
+      ...values,
+      useThemeType: 'default'
+    };
+    updateLineTheme(finalUpdateInfo);
 
     /** 更新ats */
     lineApi.atsSwitch({ atsSource });
@@ -140,8 +147,6 @@ const LineSetting: FC<IProps> = (props) => {
     });
 
     /** 存储至本地 */
-    // Storage.set(storageEnum.LINETRAINNUMSHOW, trainNumShow);
-    // Storage.set(storageEnum.LINETRAINICONTYPE, trainNumType);
     message.success('修改成功');
     props.onComplete({ normalColor, stopColor, delayColor });
   };
@@ -153,8 +158,9 @@ const LineSetting: FC<IProps> = (props) => {
    */
   const updateLineTheme = (values: any) => {
     const { useThemeType } = values;
-    const themeStyle = buildLineThemeStyle(useThemeType);
-    appStore.setLineTheme(themeStyle);
+    appStore.setLineTheme({
+      themeType: useThemeType
+    });
   }
 
   /**
@@ -322,7 +328,7 @@ const LineSetting: FC<IProps> = (props) => {
         <Divider orientation="left" plain>
           基础配置
         </Divider>
-        <Form.Item name="atsSource" label="外部定位">
+        {/* <Form.Item name="atsSource" label="外部定位">
           <Radio.Group value={formValue.atsSource}>
             <Radio value={'MANAGEMENT'}>管理网ATS信源</Radio>
             <Radio value={'ASSISTANT'}>辅助网ATS信源</Radio>
@@ -340,7 +346,7 @@ const LineSetting: FC<IProps> = (props) => {
         </Form.Item>
         <Form.Item name="version" label="软件版本号">
           <span>{formValue.version}</span>
-        </Form.Item>
+        </Form.Item> */}
         <Form.Item label="正常运行中色号" name="normalColor">
           <Input
             onChange={(event) => handleColorChange(event, 'normalColor')}
@@ -377,12 +383,12 @@ const LineSetting: FC<IProps> = (props) => {
             <Radio value={'closeEarlywarn'}>关闭</Radio>
           </Radio.Group>
         </Form.Item> */}
-        <Form.Item label="列表图标" name="trainNumType">
+        {/* <Form.Item label="列表图标" name="trainNumType">
           <Radio.Group defaultValue={formValue.trainNumType}>
             <Radio value={0}>样式1</Radio>
             <Radio value={1}>样式2</Radio>
           </Radio.Group>
-        </Form.Item>
+        </Form.Item> */}
 
         <Divider orientation="left" plain>
           辅助调试
@@ -400,9 +406,9 @@ const LineSetting: FC<IProps> = (props) => {
           </Checkbox>
         </Form.Item>
         
-        <Divider orientation="left" plain>
+        {/* <Divider orientation="left" plain>
           主题配置
-        </Divider>
+        </Divider> */}
         <Form.Item 
           label="列车用户姓名色系" 
           name="trainIconUserNameColor"
@@ -434,7 +440,7 @@ const LineSetting: FC<IProps> = (props) => {
           </Radio.Group>
         </Form.Item> */}
 
-        <Form.Item
+        {/* <Form.Item
           noStyle
           shouldUpdate={(prevValues, curValues) => prevValues.useThemeType !== curValues.useThemeType }
         >
@@ -453,7 +459,7 @@ const LineSetting: FC<IProps> = (props) => {
               </Form.Item>
             )
           }
-        </Form.Item>
+        </Form.Item> */}
 
         <Form.Item {...tailLayout} className="foot-form__item">
           <Button onClick={() => handleCancel()}>取消</Button>

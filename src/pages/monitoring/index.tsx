@@ -370,14 +370,14 @@ const Monitoring: React.FC<Props> = (props) => {
                     onClose={() => handleCloseLineSelect()}
                     onComplete={(res) => handleCompleteLineSelect(res)}
                 />
-            )}
+            )} */}
 
             { lineSettingProps.show && (
                 <LineSetting 
                     onCancel={() => handleCloseLineSetting()}
                     onComplete={(res: any) => handleCompleteLineSetting(res)}
                 />
-            ) } */}
+            ) } 
 
             {/* 后面需要恢复 */}
             {/* { lineStore.showLineChart.visible && (
@@ -392,7 +392,9 @@ const Monitoring: React.FC<Props> = (props) => {
                 onEcho={(e: ctxActionEnum) => handleEchoCtxMenu(e)}
             /> */}
 
-            { showATS && (<LineATS />) }
+            { showATS && (<LineATS 
+                onLineSetting={() => handleShowLineSetting()}
+            />) }
         </div>
     )
 }

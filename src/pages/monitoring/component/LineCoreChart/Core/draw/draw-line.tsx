@@ -1609,8 +1609,8 @@ export class D3DrawLine {
       }
 
       /** 列车点击监听 */
-      SVG('#' + trainId + '_circle').on('click', this.listenTrainMouseDown);
-      SVG('#' + trainId + '_info').on('click', this.listenTrainMouseDown);
+      svgTrainCircleGroup && svgTrainCircleGroup.on('click', this.listenTrainMouseDown);
+      svgTrainInfoGroup && svgTrainInfoGroup.on('click', this.listenTrainMouseDown);
 
     });
 

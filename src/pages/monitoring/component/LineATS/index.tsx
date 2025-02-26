@@ -8,7 +8,7 @@ import {
 import DraggableBox from '@/components/draggableBox';
 import type { IDrableEcho } from '@/components/DraggableBox/config';
 import { updatSizeToVHAndVW } from '@/utils/datav';
-import { AimOutlined, DoubleRightOutlined, DoubleLeftOutlined } from '@ant-design/icons';
+import { AimOutlined, DoubleRightOutlined, DoubleLeftOutlined, SettingOutlined } from '@ant-design/icons';
 import { Storage } from '@/utils/storage';
 import lineStore from '@/store/lineStore';
 import { debounce } from 'lodash';
@@ -19,6 +19,7 @@ import './index.scss';
 
 interface IProps {
     cssStyle?: React.CSSProperties
+    onLineSetting: Function
     [key: string]: any
 }
 
@@ -57,6 +58,14 @@ const LineATS: FC<IProps> = (props) => {
         });
     };
 
+    /**
+     * @function
+     * @desc 展示路线设置
+     */
+    const handleTrainConfig = () => {
+        props.onLineSetting();
+    }
+
     const handleDraggableBoxEcho = (event: IDrableEcho) => {
         dragActionRef.current = event.action;
     }
@@ -85,6 +94,12 @@ const LineATS: FC<IProps> = (props) => {
                 <span className="adapter-page__icon" onClick={handleAdapterPage}>
                     <Tooltip placement="top" title={'重置轨道路线图'}>
                         <AimOutlined />
+                    </Tooltip>
+                </span>
+
+                <span className="adapter-page__icon" onClick={handleTrainConfig}>
+                    <Tooltip placement="top" title={'轨道路线图设置'}>
+                        <SettingOutlined />
                     </Tooltip>
                 </span>
 

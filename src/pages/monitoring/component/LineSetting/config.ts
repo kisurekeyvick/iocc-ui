@@ -34,7 +34,7 @@ export interface IFormValue extends ICustomSetting, ILineSetting {
     [key: string]: any
 }
 
-const getDefaultCustomCache = (): ICustomSetting => ({
+export const getDefaultCustomCache = (): ICustomSetting => ({
     trainNumType: 1,
     assistDebug: false,
     trainIconTrainNoColor: '#000000', 
@@ -43,7 +43,7 @@ const getDefaultCustomCache = (): ICustomSetting => ({
     themeColorStyle: undefined,
 })
 
-const getDefaultHttpCache = (): ILineSetting => ({
+export const getDefaultHttpCache = (): ILineSetting => ({
     atsSource: undefined,
     timeout: storageEnumDefaultValue.DEFAULTTRAINTIMEOUT,
     version: undefined,
@@ -108,147 +108,150 @@ export const getDefaultLineSettingWhenAppRender = () => {
     };
 }
 
-/**
- * @function
- * @desc 获取默认的路线主题
- */
-export const getInitLineThemeStyle = () => {
-    const cache = Storage.get(storageEnum.CACHELINESETTING);
-    if (cache) {
-        return buildLineThemeStyle(cache.useThemeType);
-    }
+// /**
+//  * @function
+//  * @desc 获取默认的路线主题
+//  */
+// export const getInitLineThemeStyle = () => {
+//     const cache = Storage.get(storageEnum.CACHELINESETTING);
+//     debugger
+//     if (cache) {
+//         return buildLineThemeStyle(cache.useThemeType);
+//     }
 
-    return buildLineThemeStyle('default');
-}
+//     return {
+//         themeType: 'default'
+//     }
+// }
 
-/**
- * @function
- * @desc 构建路线主题 
- * @param useThemeType 
- * @returns 
- */
-export const buildLineThemeStyle = (
-    useThemeType: 'default' | 'white'
-): ILineTheme => {
-    if (useThemeType === 'white') {
-        return {
-            /** 主题 */
-            themeType:useThemeType,
-            /** 背景色 */
-            monitorBgStyle: {
-                background: '#eaedf6',
-            },
-            /** 顶部侧边的字体颜色 */
-            monitorTopSideColor: {
-                color: '#231814'
-            },
-            /** 顶部中心的字体颜色 */
-            monitorTopCenterColor: {
-                color: '#2728f2',
-            },
-            /** 当班情况/今日当班 */
-            monitorStaticLeftColor: {
-                fontStyle: {
-                    color: '#231814',
-                },
-                Decoration2: {
-                    color: ['#2629f2', '#2629f2']
-                }
-            },
-            /** 列车运行图/今日运行图 */
-            monitorStaticCenterColor: {
-                fontStyle: {
-                    color: '#231814',
-                },
-                BorderBox10: {
-                    color: ['#2629f2', '#2629f2'],
-                    boxShadow: '#fff' // #b1b7e7
-                }
-            },
-            monitorStaticRightColor: {
-                fontStyle: {
-                    color: '#231814',
-                },
-                Decoration6: {
-                    color: ['#2629f2', '#2629f2']
-                }
-            },
-            /** 顶部右侧，切换 整体情况、线路情况 */
-            monitorRightSwitch: {
-                select: {
-                    background: '#2728f2',
-                    color: '#fff'
-                },
-                unSelect: {
-                    background: '#d9d9d9',
-                    color: '#fff'
-                },
-            },
-            /** dataV控件的线条颜色 */
-            dataVLineColor: {
-                /** 控件名称 */
-                BorderBox13: {
-                    color: ['#2629f2', '#2629f2']
-                },
-                LineDecoration11: {
-                    color: ['#2629f2', '#2629f2'],
-                    polygonColorList: ['#fff', '#fff', '#fff', '#fff', '#fff']
-                }
-            },
-        };
-    }
+// /**
+//  * @function
+//  * @desc 构建路线主题 
+//  * @param useThemeType 
+//  * @returns 
+//  */
+// export const buildLineThemeStyle = (
+//     useThemeType: 'default' | 'white'
+// ): ILineTheme => {
+//     if (useThemeType === 'white') {
+//         return {
+//             /** 主题 */
+//             themeType:useThemeType,
+//             /** 背景色 */
+//             monitorBgStyle: {
+//                 background: '#eaedf6',
+//             },
+//             /** 顶部侧边的字体颜色 */
+//             monitorTopSideColor: {
+//                 color: '#231814'
+//             },
+//             /** 顶部中心的字体颜色 */
+//             monitorTopCenterColor: {
+//                 color: '#2728f2',
+//             },
+//             /** 当班情况/今日当班 */
+//             monitorStaticLeftColor: {
+//                 fontStyle: {
+//                     color: '#231814',
+//                 },
+//                 Decoration2: {
+//                     color: ['#2629f2', '#2629f2']
+//                 }
+//             },
+//             /** 列车运行图/今日运行图 */
+//             monitorStaticCenterColor: {
+//                 fontStyle: {
+//                     color: '#231814',
+//                 },
+//                 BorderBox10: {
+//                     color: ['#2629f2', '#2629f2'],
+//                     boxShadow: '#fff' // #b1b7e7
+//                 }
+//             },
+//             monitorStaticRightColor: {
+//                 fontStyle: {
+//                     color: '#231814',
+//                 },
+//                 Decoration6: {
+//                     color: ['#2629f2', '#2629f2']
+//                 }
+//             },
+//             /** 顶部右侧，切换 整体情况、线路情况 */
+//             monitorRightSwitch: {
+//                 select: {
+//                     background: '#2728f2',
+//                     color: '#fff'
+//                 },
+//                 unSelect: {
+//                     background: '#d9d9d9',
+//                     color: '#fff'
+//                 },
+//             },
+//             /** dataV控件的线条颜色 */
+//             dataVLineColor: {
+//                 /** 控件名称 */
+//                 BorderBox13: {
+//                     color: ['#2629f2', '#2629f2']
+//                 },
+//                 LineDecoration11: {
+//                     color: ['#2629f2', '#2629f2'],
+//                     polygonColorList: ['#fff', '#fff', '#fff', '#fff', '#fff']
+//                 }
+//             },
+//         };
+//     }
 
-    return {
-        /** 主题 */
-        themeType:useThemeType,
-        monitorBgStyle: {},
-        monitorTopSideColor: {},
-        monitorTopCenterColor: {},
-        monitorStaticLeftColor: {
-            fontStyle: {},
-            Decoration2: {
-                color: ['#3faacb', '#fff']
-            }
-        },
-        monitorStaticCenterColor: {
-            fontStyle: {},
-            BorderBox10: {
-                color: ['#1d48c4', '#d3e1f8'],
-                boxShadow: undefined
-            }
-        },
-        monitorStaticRightColor: {
-            fontStyle: {},
-            Decoration6: {
-                color: ['#7acaec', '#7acaec']
-            }
-        },
-        monitorRightSwitch: {
-            select: {
-                background: 'transparent',
-                color: '#FFD45D'
-            },
-            unSelect: {
-                background: 'transparent',
-                color: '#fff'
-            }
-        },
-        dataVLineColor: {
-            /** 控件名称 */
-            BorderBox13: {},
-            LineDecoration11: {
-                color: ['#2cf7fe', '#1a98fc'],
-                polygonColorList: [
-                    'rgba(44,247,254,0.1)',
-                    'rgba(44,247,254,0.1)',
-                    'rgba(44,247,254,0.1)',
-                    'rgba(44,247,254,0.1)',
-                    'rgba(26,152,252,0.2)'
-                ]
-            }
-        },
-    };
-}
+//     return {
+//         /** 主题 */
+//         themeType:useThemeType,
+//         monitorBgStyle: {},
+//         monitorTopSideColor: {},
+//         monitorTopCenterColor: {},
+//         monitorStaticLeftColor: {
+//             fontStyle: {},
+//             Decoration2: {
+//                 color: ['#3faacb', '#fff']
+//             }
+//         },
+//         monitorStaticCenterColor: {
+//             fontStyle: {},
+//             BorderBox10: {
+//                 color: ['#1d48c4', '#d3e1f8'],
+//                 boxShadow: undefined
+//             }
+//         },
+//         monitorStaticRightColor: {
+//             fontStyle: {},
+//             Decoration6: {
+//                 color: ['#7acaec', '#7acaec']
+//             }
+//         },
+//         monitorRightSwitch: {
+//             select: {
+//                 background: 'transparent',
+//                 color: '#FFD45D'
+//             },
+//             unSelect: {
+//                 background: 'transparent',
+//                 color: '#fff'
+//             }
+//         },
+//         dataVLineColor: {
+//             /** 控件名称 */
+//             BorderBox13: {},
+//             LineDecoration11: {
+//                 color: ['#2cf7fe', '#1a98fc'],
+//                 polygonColorList: [
+//                     'rgba(44,247,254,0.1)',
+//                     'rgba(44,247,254,0.1)',
+//                     'rgba(44,247,254,0.1)',
+//                     'rgba(44,247,254,0.1)',
+//                     'rgba(26,152,252,0.2)'
+//                 ]
+//             }
+//         },
+//     };
+// }
 
 export interface ITrainColorList {
     normalColor: string;
