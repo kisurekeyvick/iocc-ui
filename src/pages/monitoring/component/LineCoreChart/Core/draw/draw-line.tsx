@@ -988,7 +988,6 @@ export class D3DrawLine {
                 : Storage.get(storageEnum.LINETRAINNUMSHOW)
             ];
           // const useTrainText = train.trainOtherInfo[Storage.get(storageEnum.LINETRAINNUMSHOW) || 'train_num_act'];
-
           switch (trainViewType) {
             case 0:
               /** 列车图标 */
@@ -1138,7 +1137,7 @@ export class D3DrawLine {
               break;
           case 1:
             /** 列车图标 */
-            const trainGroup_1 = SVG().group().scale(1)
+            const trainGroup_1 = SVG().group().scale(1.2)
               .attr('id', trainId + '_circle');
    
             //未知，舒适，较拥挤和拥挤
