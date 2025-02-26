@@ -113,10 +113,6 @@ const LineSetting: FC<IProps> = (props) => {
     //   });
     // }
 
-    const { 
-      normalColor, stopColor, delayColor, timeout, atsSource,
-    } = values;
-
     /** 更新路线主题 */
     const finalUpdateInfo = {
       ...getDefaultCustomCache(),
@@ -126,19 +122,23 @@ const LineSetting: FC<IProps> = (props) => {
     };
     updateLineTheme(finalUpdateInfo);
 
+    const { 
+      normalColor, stopColor, delayColor
+    } = finalUpdateInfo;
+
     /** 更新ats */
-    lineApi.atsSwitch({ atsSource });
+    // lineApi.atsSwitch({ atsSource });
 
     /** 接口跟新 */
-    api.saveLineSetting({
-      data: {
-        ordinaryRunningTrain: normalColor,
-        ordinaryStopTrain: stopColor,
-        abnormalTrain: delayColor,
-        timeout,
-        atsSource
-      }
-    });
+    // api.saveLineSetting({
+    //   data: {
+    //     ordinaryRunningTrain: normalColor,
+    //     ordinaryStopTrain: stopColor,
+    //     abnormalTrain: delayColor,
+    //     timeout,
+    //     atsSource
+    //   }
+    // });
 
     settingStore.setLineSetting({
       customCache: pick(values, ['trainNumType', 'assistDebug', 'trainIconTrainNoColor', 
