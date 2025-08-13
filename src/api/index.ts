@@ -11,7 +11,7 @@ const getDefaultParams = () => ({
     saveLineSetting: (params: Partial<IRequestParmas> = {}) => {
       const data = params.data || {};
       Object.assign(params, {
-        url: `/prod-api/position/display/displayColor`,
+        url: `/prod-api/displayDataSupport/display/displayColor`,
         method: 'PUT',
         data: {
           ...getDefaultParams(),
@@ -24,7 +24,7 @@ const getDefaultParams = () => ({
     // getTrainDisplaySetting
     getLineSetting: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/displaySetting`,
+        url: `/prod-api/displayDataSupport/display/displaySetting`,
         method: 'GET',
         data: {
           line: getDefaultParams().lineCode,
@@ -57,12 +57,12 @@ const getDefaultParams = () => ({
     /** 获取用户信息 */
     loadUserInfo: (params: Partial<IRequestParmas> = {}) => {
       // return request<BaseResponse<any>>({
-      //     url: '/prod-api/position/display/driverStatus',
+      //     url: '/prod-api/displayDataSupport/display/driverStatus',
       //     method: 'GET',
       //     data: data
       // });
       Object.assign(params, {
-        url: `/prod-api/position/display/driverStatus`,
+        url: `/prod-api/displayDataSupport/display/driverStatus`,
         method: 'GET',
         data: params.data,
       });
@@ -93,7 +93,7 @@ const getDefaultParams = () => ({
     getRunningPlan: (params: Partial<IRequestParmas> = {}) => {
       const data = params.data || {};
       Object.assign(params, {
-        url: `/prod-api/position/display/runningPlan`,
+        url: `/prod-api/displayDataSupport/display/runningPlan`,
         method: 'GET',
         data: {
           ...data,
@@ -132,7 +132,7 @@ const getDefaultParams = () => ({
     /** 今日当班 */
     getDutyList: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/dutyList`,
+        url: `/prod-api/displayDataSupport/display/dutyList`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -143,7 +143,7 @@ const getDefaultParams = () => ({
     /** 线路概况 */
     getOverview: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/overview`,
+        url: `/prod-api/displayDataSupport/display/overview`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -154,7 +154,7 @@ const getDefaultParams = () => ({
     /** 设备状态 */
     getEquipmentStatus: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/equipmentStatus`,
+        url: `/prod-api/displayDataSupport/display/equipmentStatus`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -165,7 +165,7 @@ const getDefaultParams = () => ({
     /** 考核指标 */
     getKpi: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/kpi`,
+        url: `/prod-api/displayDataSupport/display/kpi`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -176,7 +176,7 @@ const getDefaultParams = () => ({
     /** 月人均开行里程 */
     getMonthlyMileage: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/monthlyMileage`,
+        url: `/prod-api/displayDataSupport/display/monthlyMileage`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -187,7 +187,7 @@ const getDefaultParams = () => ({
     /** 今日开行 */
     getMileageToday: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/mileageToday`,
+        url: `/prod-api/displayDataSupport/display/mileageToday`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -198,7 +198,7 @@ const getDefaultParams = () => ({
     /** 今日工时 */
     getWorkTimeToday: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/workTimeToday`,
+        url: `/prod-api/displayDataSupport/display/workTimeToday`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -209,7 +209,7 @@ const getDefaultParams = () => ({
     /** 今日当班 */
     getDutyToday: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/dutyToday`,
+        url: `/prod-api/displayDataSupport/display/dutyToday`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -220,7 +220,7 @@ const getDefaultParams = () => ({
     /** 今日列车 */
     getTrainToday: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/trainToday`,
+        url: `/prod-api/displayDataSupport/display/trainToday`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -231,7 +231,7 @@ const getDefaultParams = () => ({
     /** 异常警告 */
     getWarning: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/warning`,
+        url: `/prod-api/displayDataSupport/display/warning`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -242,7 +242,7 @@ const getDefaultParams = () => ({
     /** 司机生产率 */
     getProduceRate: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/produceRate`,
+        url: `/prod-api/displayDataSupport/display/produceRate`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -253,7 +253,7 @@ const getDefaultParams = () => ({
     /** 月度 司机生产率 */
     getProduceRateMonthly: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/produceRateMonthly`,
+        url: `/prod-api/displayDataSupport/display/produceRateMonthly`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -264,7 +264,7 @@ const getDefaultParams = () => ({
     /** 司机位置分布 */
     getDistribution: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/distribution`,
+        url: `/prod-api/displayDataSupport/display/distribution`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -275,7 +275,7 @@ const getDefaultParams = () => ({
     /** 司机开行里程排名 */
     getDriverMileageRank: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/driverMileageRank`,
+        url: `/prod-api/displayDataSupport/display/driverMileageRank`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -286,7 +286,7 @@ const getDefaultParams = () => ({
     /** 用车数/用人数 */
     getDriverAndTrainCount: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/driverAndTrainCount`,
+        url: `/prod-api/displayDataSupport/display/driverAndTrainCount`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -332,7 +332,7 @@ const getDefaultParams = () => ({
     /** 考核指标：有责事故相关的接口 */
     getTdAssessmentIndex: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/tdAssessmentIndex/lastYearCounting`,
+        url: `/prod-api/displayDataSupport/tdAssessmentIndex/lastYearCounting`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -352,10 +352,10 @@ const getDefaultParams = () => ({
       });
       return useRequest(params);
     },
-    // '/position/trainCheckDepart/list
+    // '/displayDataSupport/trainCheckDepart/list
     listDepartCheckPlan: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: '/prod-api/position/departCheckPlan/list',
+        url: '/prod-api/displayDataSupport/departCheckPlan/list',
         method: 'GET',
         data: {
           ...params.data,
@@ -401,10 +401,10 @@ const getDefaultParams = () => ({
       return useRequest(params);
     },
   
-    // /position/mileage/list
+    // /displayDataSupport/mileage/list
     listMileage: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/mileage/list`,
+        url: `/prod-api/displayDataSupport/mileage/list`,
         method: 'GET',
         data: {
           ...params.data,
@@ -482,7 +482,7 @@ const getDefaultParams = () => ({
     },
     newCycle: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/trainTracking/newCycle`,
+        url: `/prod-api/displayDataSupport/trainTracking/newCycle`,
         method: 'GET',
         data: {
           ...params.data,
@@ -497,7 +497,7 @@ const getDefaultParams = () => ({
     /** 加载车辆状态列表 */
     loadVehicleStatus: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/vehicleStatus`,
+        url: `/prod-api/displayDataSupport/display/vehicleStatus`,
         method: 'GET',
         data: {
           line: getDefaultParams().lineCode,
@@ -511,7 +511,7 @@ const getDefaultParams = () => ({
      /** 加载车站状态列表 */
      loadStationStatus: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/stationStatus`,
+        url: `/prod-api/displayDataSupport/display/stationStatus`,
         method: 'GET',
         data: {
           lineCode: getDefaultParams().lineCode,
@@ -521,7 +521,7 @@ const getDefaultParams = () => ({
     },
     loadStation: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/station`,
+        url: `/prod-api/displayDataSupport/display/station`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -543,7 +543,7 @@ const getDefaultParams = () => ({
     },
     loadLineData: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/line`,
+        url: `/prod-api/displayDataSupport/display/line`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -553,7 +553,7 @@ const getDefaultParams = () => ({
     },
     loadUserInfo: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/driverStatus`,
+        url: `/prod-api/displayDataSupport/display/driverStatus`,
         method: 'GET',
         data: {
           ...params,
@@ -563,7 +563,7 @@ const getDefaultParams = () => ({
     },
     atsSwitch: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/trainTracking/atsSwitch`,
+        url: `/prod-api/displayDataSupport/trainTracking/atsSwitch`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -574,7 +574,7 @@ const getDefaultParams = () => ({
     },
     atsStatus: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/trainTracking/atsStatus`,
+        url: `/prod-api/displayDataSupport/trainTracking/atsStatus`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -584,7 +584,7 @@ const getDefaultParams = () => ({
     },
     atsSwitchStatus: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/trainTracking/atsSwitchStatus`,
+        url: `/prod-api/displayDataSupport/trainTracking/atsSwitchStatus`,
         method: 'GET',
         data: {
           ...getDefaultParams(),
@@ -605,7 +605,7 @@ const getDefaultParams = () => ({
     /** 车库的司机 */
     yardDriverStatus: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/yardDriverStatus`,
+        url: `/prod-api/displayDataSupport/display/yardDriverStatus`,
         method: 'GET',
         data: {
           // ...params(),
@@ -617,7 +617,7 @@ const getDefaultParams = () => ({
     /** 车站的司机 */
     waitingDriverStatus: (params: Partial<IRequestParmas> = {}) => {
       Object.assign(params, {
-        url: `/prod-api/position/display/waitingDriverStatus`,
+        url: `/prod-api/displayDataSupport/display/waitingDriverStatus`,
         method: 'GET',
         data: {
           // ...getDefaultParams(),
